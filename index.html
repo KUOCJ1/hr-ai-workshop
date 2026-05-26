@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR × AI 課程架構 v6 · CJ Kuo · 榕耀管理顧問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --ink: #1a1a1a;
+  --ink-soft: #2a2a2a;
+  --ink-light: #3a3a3a;
+  --paper: #f5f1e8;
+  --paper-warm: #ebe4d2;
+  --paper-deep: #d9cfb8;
+  --gold: #b08d57;
+  --gold-light: #c9a875;
+  --gold-deep: #8a6d3f;
+  --crimson: #8b2c2c;
+  --crimson-light: #a64545;
+  --line: #d4c9b0;
+  --mist: #5a5248;
+  --shadow: rgba(26,26,26,0.08);
+  --blue-deep: #1e3a5f;
+  --blue-mid: #2d5986;
+  --blue-light: #e8f0f8;
+  --green: #2d6a4f;
+  --green-light: #e8f4ef;
+  --purple-deep: #4a2d6f;
+  --purple-mid: #6a4a8f;
+  --purple-light: #f0e8f5;
+  --teal: #1f6f6b;
+  --teal-light: #e6f1f0;
+  --orange: #b85c00;
+  --orange-light: #fff0e0;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  font-weight: 400;
+  line-height: 1.8;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+/* ─── TOP NAV ─────────────────────────────────────────────── */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(245,241,232,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  z-index: 200;
+  padding: 14px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.topnav-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 17px; color: var(--ink);
+}
+.topnav-brand span { color: var(--gold-deep); }
+.topnav-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .2em; color: var(--mist); text-transform: uppercase;
+}
+
+/* ─── LAYOUT ──────────────────────────────────────────────── */
+.container { max-width: 1400px; margin: 0 auto; padding: 110px 48px 100px; }
+.section { margin-bottom: 110px; scroll-margin-top: 80px; }
+
+/* ─── HERO ────────────────────────────────────────────────── */
+.hero { text-align: center; padding: 48px 0 40px; position: relative; }
+.hero-corner { position: absolute; width: 36px; height: 36px; border: 1px solid var(--gold); }
+.hero-corner.tl { top: 8px; left: 0; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: 8px; right: 0; border-left: none; border-bottom: none; }
+.eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .5em; color: var(--gold-deep);
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-title-en {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-weight: 300;
+  font-size: clamp(20px, 2.5vw, 30px);
+  color: var(--mist); letter-spacing: .02em; margin-bottom: 20px;
+}
+.hero-title-zh {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: clamp(38px, 5.5vw, 62px);
+  color: var(--ink); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 24px;
+}
+.hero-title-accent {
+  color: var(--crimson); font-style: italic;
+  font-family: "Cormorant Garamond","Noto Serif TC", serif; font-weight: 500;
+}
+.hero-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px; margin: 28px auto;
+}
+.hero-divider-line { width: 72px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.hero-divider-dot { width: 8px; height: 8px; border: 1px solid var(--gold); transform: rotate(45deg); }
+.hero-subtitle {
+  font-size: 18px; color: var(--mist); max-width: 780px;
+  margin: 0 auto; line-height: 2; font-weight: 300;
+}
+
+/* ─── SECTION HEADER ─────────────────────────────────────── */
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header-en {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-weight: 300;
+  font-size: clamp(24px, 2.8vw, 34px); color: var(--gold); margin-bottom: 8px;
+}
+.section-header-line { width: 56px; height: 1px; background: var(--gold); margin: 14px auto; }
+.section-header-zh {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px; letter-spacing: .5em; color: var(--mist); text-transform: uppercase;
+}
+.section-lede {
+  font-family: "Cormorant Garamond","Noto Serif TC", serif;
+  font-style: italic; font-size: 17px; color: var(--ink-light);
+  max-width: 800px; margin: 22px auto 0; text-align: center; line-height: 2;
+}
+
+/* ─── INTRO CALLOUT ──────────────────────────────────────── */
+.intro-callout {
+  margin: 0 0 56px;
+  padding: 36px 48px;
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+}
+.intro-callout p {
+  font-size: 16px; color: var(--ink-light); line-height: 2; margin-bottom: 16px;
+}
+.intro-callout p:last-child { margin-bottom: 0; }
+.intro-callout strong { color: var(--ink); }
+.intro-callout em { color: var(--crimson); font-family: "Cormorant Garamond","Noto Serif TC",serif; font-style: italic; }
+
+/* ─── CHANGELOG ───────────────────────────────────────────── */
+.changelog {
+  padding: 44px 48px;
+  background: var(--ink); color: var(--paper-warm);
+  position: relative;
+}
+.changelog::before {
+  content: "";
+  position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px;
+  border: 1px solid rgba(176,141,87,.25); pointer-events: none;
+}
+.changelog-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .5em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.changelog-title {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 24px; color: var(--paper-warm); margin-bottom: 32px;
+}
+.changelog-list {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 28px 40px; font-size: 14.5px;
+  color: rgba(245,241,232,.85); line-height: 1.9;
+}
+.changelog-list > div {
+  padding: 20px 24px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(176,141,87,.2);
+}
+.changelog-list strong { color: var(--gold-light); display: block; margin-bottom: 8px; font-size: 15px; }
+
+/* ─── PRE-COURSE TOOLKIT ─────────────────────────────────── */
+.pre-wrap {
+  margin: 0;
+  padding: 48px 52px;
+  background: linear-gradient(135deg, var(--teal-light), var(--paper));
+  border: 1px solid var(--teal);
+  position: relative;
+}
+.pre-wrap::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 6px; height: 100%; background: var(--teal);
+}
+.pre-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .36em; color: var(--teal);
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.pre-title {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 26px; color: var(--ink); line-height: 1.4; margin-bottom: 8px;
+}
+.pre-en {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 16px; color: var(--mist); margin-bottom: 28px;
+}
+.pre-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px;
+}
+.pre-block {
+  padding: 24px 28px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(31,111,107,.2);
+}
+.pre-block-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; letter-spacing: .26em; color: var(--teal);
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.pre-block-text { font-size: 14.5px; color: var(--ink-light); line-height: 2; }
+.pre-block-text strong { color: var(--ink); }
+.pre-bottom {
+  margin-top: 28px; padding-top: 24px;
+  border-top: 1px dashed var(--teal);
+  font-family: "Cormorant Garamond","Noto Serif TC", serif;
+  font-style: italic; font-size: 16px; color: var(--ink-light); line-height: 2;
+}
+.pre-bottom em { color: var(--teal); font-style: italic; }
+
+/* ─── FRAMEWORK MAP ──────────────────────────────────────── */
+.fwmap {
+  margin: 0;
+  padding: 44px 48px;
+  background: rgba(30,58,95,.03);
+  border: 1px solid var(--blue-mid);
+  position: relative;
+}
+.fwmap::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 5px; height: 100%; background: var(--blue-deep);
+}
+.fwmap-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; letter-spacing: .34em; color: var(--blue-deep);
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.fwmap-title {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 20px; color: var(--ink); margin-bottom: 8px;
+}
+.fwmap-desc {
+  font-size: 14px; color: var(--mist); line-height: 1.85; margin-bottom: 28px;
+}
+.fwmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fwmap-cell {
+  padding: 20px 18px;
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+}
+.fwmap-cell-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px; letter-spacing: .24em; color: var(--blue-deep);
+  text-transform: uppercase; margin-bottom: 10px; font-weight: 500;
+}
+.fwmap-cell-items { font-size: 13px; color: var(--ink-light); line-height: 1.85; }
+.fwmap-cell-items span {
+  display: inline-block; padding: 1px 6px; margin: 2px 2px;
+  background: var(--gold-light); color: var(--gold-deep);
+  font-family: "JetBrains Mono", monospace; font-size: 9.5px;
+}
+
+/* ─── DAY SECTION ────────────────────────────────────────── */
+.days-wrap {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+.days-head {
+  padding: 28px 40px;
+  background: rgba(176,141,87,.07);
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.days-title {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 22px; color: var(--ink);
+}
+.days-title em { color: var(--gold-deep); font-style: italic; font-family: "Cormorant Garamond","Noto Serif TC",serif; }
+.days-pill {
+  padding: 8px 18px; background: var(--ink); color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .18em;
+}
+.days-cols {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--line);
+}
+.day-col { padding: 40px 40px; background: var(--paper); }
+.day-head {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 10px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.day-num {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 46px; color: var(--crimson); line-height: 1;
+}
+.day-name {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 20px; color: var(--ink);
+}
+.day-claim {
+  font-family: "Cormorant Garamond","Noto Serif TC", serif;
+  font-style: italic; font-size: 15px; color: var(--ink-light);
+  line-height: 1.9; margin: 20px 0 8px;
+  padding: 16px 20px;
+  background: rgba(176,141,87,.06);
+  border-left: 3px solid var(--gold);
+}
+.day-total {
+  display: inline-block; margin: 12px 0 20px;
+  padding: 5px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; letter-spacing: .14em;
+  color: var(--mist); background: var(--paper-warm); border: 1px solid var(--line);
+}
+
+/* ─── MODULE CARDS ────────────────────────────────────────── */
+.mod {
+  margin-bottom: 20px;
+  padding: 24px 26px;
+  background: rgba(255,252,245,.75);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  transition: all .25s ease;
+}
+.mod:hover { background: #fff; border-left-color: var(--crimson); }
+.mod.cog   { border-left-color: var(--blue-deep); background: rgba(232,240,248,.35); }
+.mod.tool  { border-left-color: var(--gold-deep); }
+.mod.land  { border-left-color: var(--crimson); background: rgba(139,44,44,.04); }
+.mod.coach { border-left-color: var(--green); background: rgba(45,106,79,.04); }
+.mod.rest  { border-left-color: var(--teal); background: linear-gradient(to right, rgba(31,111,107,.07), rgba(255,252,245,.7)); }
+.mod.new-sess { border-left-color: var(--orange); background: rgba(184,92,0,.04); }
+.mod.warm  { border-left-color: var(--teal); background: linear-gradient(135deg, var(--teal-light), rgba(255,252,245,.7)); }
+
+.mod-meta {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 10px; gap: 12px; flex-wrap: wrap;
+}
+.mod-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; letter-spacing: .16em; color: var(--mist); text-transform: uppercase;
+  padding-top: 2px;
+}
+.mod-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.mod-tag {
+  padding: 2px 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+}
+.mod-tag.suyl    { background: var(--gold-light);     color: var(--gold-deep);    border: 1px solid var(--gold-deep); }
+.mod-tag.phase-c { background: var(--blue-light);     color: var(--blue-deep);    border: 1px solid var(--blue-deep); }
+.mod-tag.phase-t { background: rgba(176,141,87,.12);  color: var(--gold-deep);    border: 1px solid var(--gold-deep); }
+.mod-tag.phase-l { background: rgba(139,44,44,.08);   color: var(--crimson);      border: 1px solid var(--crimson); }
+.mod-tag.phase-x { background: var(--green-light);    color: var(--green);        border: 1px solid var(--green); }
+.mod-tag.rest-tag{ background: var(--teal-light);     color: var(--teal);         border: 1px solid var(--teal); }
+.mod-tag.new-tag { background: var(--orange-light);   color: var(--orange);       border: 1px solid var(--orange); }
+
+.mod-title {
+  font-family: "Noto Serif TC", serif; font-weight: 700;
+  font-size: 16px; color: var(--ink); margin-bottom: 10px; line-height: 1.5;
+}
+.mod-desc { font-size: 14px; color: var(--ink-light); line-height: 2; }
+.mod-desc strong { color: var(--ink-soft); }
+.mod-desc em { color: var(--crimson); font-style: italic; font-family: "Cormorant Garamond","Noto Serif TC",serif; font-size: 15px; }
+.mod-desc .sub-block {
+  margin-top: 12px; padding: 14px 18px;
+  background: rgba(255,255,255,.6); border-left: 2px solid var(--line);
+  font-size: 13.5px; line-height: 1.9;
+}
+
+.mod-badge {
+  display: inline-block; padding: 1px 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px; letter-spacing: .12em;
+  margin-left: 8px; vertical-align: middle;
+}
+.mod-badge.new   { background: var(--crimson);  color: #fff; }
+.mod-badge.v6    { background: var(--orange);   color: #fff; }
+.mod-badge.moved { background: var(--teal);     color: #fff; }
+
+/* ─── RT NOTE ────────────────────────────────────────────── */
+.rt-note {
+  margin-top: 16px; padding: 12px 16px;
+  background: rgba(139,44,44,.06);
+  border-left: 3px solid var(--crimson-light);
+  font-size: 13px; color: var(--crimson);
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: .03em; line-height: 1.7;
+}
+.rt-note::before { content: "▸ 設計注意："; font-weight: 600; margin-right: 6px; }
+
+/* ─── BREAK INDICATOR ────────────────────────────────────── */
+.break-indicator {
+  display: flex; align-items: center; gap: 12px;
+  margin: 8px 0 20px; padding: 10px 16px;
+  background: transparent; border: 1px dashed rgba(90,82,72,.3);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; letter-spacing: .14em; color: var(--mist);
+}
+.break-indicator::before { content: "—"; color: var(--gold); margin-right: 4px; }
+
+/* ─── TIME CHECK ─────────────────────────────────────────── */
+.time-check {
+  margin-top: 18px; padding: 14px 20px;
+  background: var(--paper-warm);
+  border: 1px dashed var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; color: var(--mist); letter-spacing: .1em; line-height: 1.8;
+}
+.time-check strong { color: var(--green); }
+
+/* ─── ADVANCED CLASS ─────────────────────────────────────── */
+.adv-wrap { border: 1px solid var(--purple-mid); background: var(--paper); overflow: hidden; }
+.adv-head {
+  padding: 36px 44px;
+  background: var(--purple-deep); color: #fff;
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.adv-head-left { flex: 1; min-width: 260px; }
+.adv-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .32em; color: #e8c97c; text-transform: uppercase; margin-bottom: 10px; }
+.adv-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 26px; color: #fff; line-height: 1.35; margin-bottom: 6px; }
+.adv-en { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,.7); }
+.adv-pill { padding: 10px 20px; background: #e8c97c; color: var(--purple-deep); font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .18em; font-weight: 600; }
+.adv-body { padding: 40px 44px; }
+.adv-prereq {
+  padding: 22px 28px;
+  background: var(--purple-light);
+  border-left: 4px solid var(--purple-mid);
+  font-size: 14.5px; color: var(--ink-light); line-height: 2; margin-bottom: 32px;
+}
+.adv-prereq strong { color: var(--purple-deep); font-weight: 700; }
+.adv-prereq em { font-style: italic; color: var(--crimson); font-family: "Cormorant Garamond","Noto Serif TC",serif; }
+.adv-modules { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.adv-mod {
+  padding: 24px 28px;
+  background: rgba(255,252,245,.6);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--purple-mid);
+  transition: all .3s ease;
+}
+.adv-mod:hover { background: #fff; border-left-color: var(--purple-deep); }
+.adv-mod-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+.adv-mod-code { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .22em; color: var(--purple-deep); font-weight: 600; background: var(--purple-light); padding: 3px 10px; }
+.adv-mod-time { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--mist); letter-spacing: .14em; }
+.adv-mod-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 17px; color: var(--ink); margin: 6px 0 8px; line-height: 1.5; }
+.adv-mod-desc { font-size: 14px; color: var(--ink-light); line-height: 2; }
+.adv-mod-desc strong { color: var(--ink-soft); }
+.adv-mod-desc em { color: var(--purple-deep); font-style: italic; font-family: "Cormorant Garamond","Noto Serif TC",serif; }
+
+/* ─── RELATIONSHIP / TIERS ───────────────────────────────── */
+.rel-wrap {
+  padding: 56px 52px;
+  background: var(--ink); color: var(--paper-warm);
+  position: relative; overflow: hidden;
+}
+.rel-wrap::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(176,141,87,.16) 0%, transparent 60%); }
+.rel-wrap::after { content: ""; position: absolute; top: 16px; left: 16px; right: 16px; bottom: 16px; border: 1px solid rgba(176,141,87,.22); pointer-events: none; }
+.rel-inner { position: relative; z-index: 1; }
+.rel-header { text-align: center; margin-bottom: 40px; }
+.rel-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .55em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+.rel-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: var(--paper-warm); line-height: 1.5; }
+.rel-title em { color: var(--gold-light); font-style: italic; font-family: "Cormorant Garamond","Noto Serif TC",serif; }
+.rel-box {
+  padding: 28px 26px;
+  border: 1px solid rgba(176,141,87,.32);
+  background: rgba(245,241,232,.04);
+}
+.rel-box-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .36em; color: var(--gold-light); text-transform: uppercase; margin-bottom: 14px; }
+.rel-box-name { font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 20px; color: var(--paper-warm); margin-bottom: 8px; }
+.rel-box-meta { font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(232,201,124,.85); margin-bottom: 16px; letter-spacing: .04em; }
+.rel-box-text { font-size: 13.5px; color: rgba(245,241,232,.75); line-height: 1.9; }
+.rel-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.rel-arrow-line { font-family: "JetBrains Mono", monospace; font-size: 28px; color: var(--gold); font-weight: 300; }
+.rel-arrow-label { font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--gold-light); letter-spacing: .18em; text-align: center; line-height: 1.6; }
+.biz-note {
+  margin-top: 36px; padding: 24px 28px;
+  background: rgba(176,141,87,.1); border: 1px dashed var(--gold); text-align: center;
+}
+.biz-note-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .36em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+.biz-note-text { font-family: "Cormorant Garamond","Noto Serif TC",serif; font-style: italic; font-size: 16px; color: var(--paper); line-height: 2; }
+.biz-note-text em { color: #e8c97c; font-style: italic; }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.footer {
+  margin-top: 80px; padding: 36px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; color: var(--mist); letter-spacing: .2em; text-transform: uppercase;
+}
+.footer span { color: var(--gold-deep); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .changelog-list { grid-template-columns: 1fr; }
+  .pre-grid { grid-template-columns: 1fr; }
+  .days-cols { grid-template-columns: 1fr; }
+  .fwmap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .container { padding: 90px 20px 60px; }
+  .topnav { padding: 12px 20px; }
+  .day-col { padding: 28px 20px; }
+  .fwmap-grid { grid-template-columns: 1fr; }
+  .fwmap { padding: 28px 24px; }
+  .changelog { padding: 28px 24px; }
+  .pre-wrap { padding: 28px 24px; }
+  .rel-wrap { padding: 36px 28px; }
+  .adv-head { padding: 28px 24px; }
+  .adv-body { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-brand">CJ Kuo · <span>榕耀管理顧問</span></div>
+  <div class="topnav-meta">HR × AI Course · v6 · 2026.05.26</div>
+</nav>
+
+<div class="container">
+
+  <!-- ═══ HERO ═══════════════════════════════════════════ -->
+  <header class="hero section">
+    <span class="hero-corner tl"></span>
+    <span class="hero-corner tr"></span>
+    <div class="eyebrow">Course Architecture · v6 Restructured · CJ Kuo</div>
+    <div class="hero-title-en">Day 1 Concept Foundation × Day 2 Execution &amp; Launch</div>
+    <h1 class="hero-title-zh">HR × AI 課程架構 v6<br><span class="hero-title-accent">兩天精煉版</span></h1>
+    <div class="hero-divider">
+      <span class="hero-divider-line"></span>
+      <span class="hero-divider-dot"></span>
+      <span class="hero-divider-line"></span>
+    </div>
+    <p class="hero-subtitle">
+      這份文件說明「HR × AI 兩天工作坊」的完整課程架構，<br>
+      包含每個 Session 的學習目標、內容設計、時間分配，以及課程前後的學習生態設計。<br>
+      v6 完成七項結構調整，兩天各恰好 390 min 教學、不超時。
+    </p>
+  </header>
+
+  <!-- ═══ INTRO ═══════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">What This Course Is</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">這 堂 課 在 解 決 什 麼</div>
+    </div>
+    <div class="intro-callout">
+      <p>台灣中小企業的 HR 主管面對 AI 轉型，普遍卡在三個位置：<strong>看不清楚 AI 能做什麼</strong>（趨勢焦慮）、<strong>用了幾個工具但接不成場景</strong>（工具孤島）、<strong>推不動公司一起動</strong>（組織阻力）。</p>
+      <p>這個兩天工作坊從「選用育留」四個 HR 核心場景切入，把 AI 工具嵌進 HR 每天真實的工作流。<strong>Day 1 奠基</strong>——認知重塑 ＋ AI 趨勢治理 ＋ Prompt 基礎 ＋ 招募面試實作 ＋ 溝通製作物；<strong>Day 2 落地</strong>——從知識庫建立到人才九宮格，最後以共創行動清單 ＋ 90 天陪跑機制收尾。</p>
+      <p>設計原則：<em>下週一就能跑的場景優先</em>。每個 Session 都有學員帶走的可用產出，不只是「聽過了」。</p>
+    </div>
+  </section>
+
+  <!-- ═══ CHANGELOG ════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">v5 → v6 What Changed</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">v6 七 項 結 構 調 整</div>
+      <p class="section-lede">每一項調整都有明確的教學邏輯——不是為了改而改，是為了讓學員的學習曲線更平滑。</p>
+    </div>
+    <div class="changelog">
+      <div class="changelog-tag">v5 → v6 Changelog · 2026.05</div>
+      <div class="changelog-title">七項再調整 · 兩天各 390 min · 對稱不超時</div>
+      <div class="changelog-list">
+        <div>
+          <strong>① 新增「AI 趨勢 ＋ 治理概論」獨立 Session（60 min）</strong>
+          原 M9 的治理部分從 Day 2 拆出，與 AI 趨勢合併為全新 60 min Session，放在 Day 1 M1 之後。讓學員在接觸任何工具前，先建立「趨勢眼界 ＋ 合規直覺」的雙重地基。
+        </div>
+        <div>
+          <strong>② M2 聚焦還原為「觀念重塑 ＋ 三大陷阱」</strong>
+          v5 中 M2 曾被考慮吸收治理內容，v6 確定保持原始定位——純觀念層，不混入治理框架。概念切分更清晰，學員不會在同一個 session 同時消化兩套不同邏輯。
+        </div>
+        <div>
+          <strong>③ M8「員工溝通文案 ＋ 製作物」移至 Day 1，擴為 75 min</strong>
+          從 Day 2 搬來，時間從 60 min 增至 75 min。放在 M4 之後收尾 Day 1——低門檻操作恰好對應下午疲勞時段，讓學員以「今天做出了真實東西」的成就感結束第一天。
+        </div>
+        <div>
+          <strong>④ M4「招募面試」縮至 75 min，留在 Day 1</strong>
+          從原 90 min 壓縮至 75 min——壓縮分析示範段，保留核心實作流程。Day 1 完整涵蓋「選」場景，學員不用等到第二天才碰到自己最關心的招募 AI。
+        </div>
+        <div>
+          <strong>⑤ M5「知識庫 RAG」移至 Day 2，維持 75 min</strong>
+          RAG 的 System Prompt 設計需要更成熟的 Prompt 基礎。移至 Day 2 開場後第一個工具 Session，學員已完整消化 M3 Prompt 框架，RAG 才能真正理解而非硬背步驟。
+        </div>
+        <div>
+          <strong>⑥ Day 2 新增「AI 時代的學習方法」破冰開場（45 min）</strong>
+          短影片觀賞（10 min）＋ 小組反思討論（20 min）＋ 個人學習地圖定位（15 min）。理論先行讓大腦切換到「深度操作模式」，也給晚到者合理的緩衝時間。
+        </div>
+        <div>
+          <strong>⑦ M10 ＋ M11 合併為 60 min，結構精簡</strong>
+          共創工作坊（45 min）＋ 陪跑啟動儀式（15 min）。M9 結尾新增 5 min「個人行動草稿」填寫，讓學員帶著半成品進共創——不是從零開始，是精煉草稿。
+        </div>
+        <div>
+          <strong>兩天時間精算各 390 min · 不超時</strong>
+          09:00→17:00 共 8 hr，扣掉 90 min 休息 ＋ 午餐 = 390 min 可用教學時間。兩天完全對稱——Day 1 概念工具基礎 6 Session、Day 2 場景實戰落地 6 Session，均不超時。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRE-COURSE TOOLKIT ═══════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">Before Day 1 · Pre-Course Toolkit</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">課 前 線 上 預 習 包</div>
+      <p class="section-lede">課前 1 週寄送的小禮物——也是 Day 1 開場「對齊每位學員心理位置」的關鍵設計。<br>不是作業，是讓每位學員帶著「我已經知道自己的 AI 能力在哪裡」進教室。</p>
+    </div>
+    <div class="pre-wrap">
+      <div class="pre-tag">Pre-Course · Toolkit-as-Gift · 課前 1 週</div>
+      <div class="pre-title">AI 成熟度自診 Toolkit（HR 個人版 ＋ 部門版）</div>
+      <div class="pre-en">Maturity Self-Assessment · Beginner Welcome Pack</div>
+      <div class="pre-grid">
+        <div class="pre-block">
+          <div class="pre-block-title">Toolkit 內容構成</div>
+          <div class="pre-block-text">
+            · 個人 6 維度雷達圖<br>
+            &emsp;<em>Prompt 工程 / 工具選擇 / 場景設計 / 合規敏感度 / 變革推動 / 治理框架</em><br>
+            · 部門能力斷層快速勾選表<br>
+            · 一份 PDF 解說 ＋ 一份 Google Form 自評<br>
+            · CJ 個人導讀影片 5 min（建立熟悉感，不是陌生講師）
+          </div>
+        </div>
+        <div class="pre-block">
+          <div class="pre-block-title">運作時間軸</div>
+          <div class="pre-block-text">
+            · <strong>課前 7 天</strong> — 寄出 toolkit 連結 ＋ 課程行前說明<br>
+            · <strong>課前 3 天</strong> — 學員完成自評（軟性 deadline）<br>
+            · <strong>課前 1 天</strong> — 講師看 dashboard 預先掌握水平分布<br>
+            · <strong>Day 1 M1</strong> — 現場 callout「我看你們的雷達圖分布是…」
+          </div>
+        </div>
+      </div>
+      <div class="pre-bottom">
+        這份 toolkit 學員<em>不管有沒有來上課都可以帶走、用一輩子</em>。<br>
+        對沒報名的人是「免費小禮物」，對報名的人是「客製化的學習地圖」。<br>
+        同一份資產，雙重變現——這是 Toolkit-as-Gift 商業設計的核心邏輯。
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FRAMEWORK MAP ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">Dual-Axis Framework Map</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">雙 軸 定 位 地 圖</div>
+      <p class="section-lede">每個 Session 同時標記兩個軸：<br>
+      <strong>HR 場景軸</strong>（選／用／育／留）× <strong>AI 轉型 Phase 軸</strong>（認知 / 工具 / 落地）。<br>
+      講義收錄此圖，學員在每日收尾用它確認「我在哪個象限、還差什麼」。</p>
+    </div>
+    <div class="fwmap">
+      <div class="fwmap-tag">Session Map · v6 · 雙軸 × 12 Session</div>
+      <div class="fwmap-title">選用育留 × AI 轉型三 Phase 對照表</div>
+      <div class="fwmap-desc">左三欄對應 AI 轉型的三個成熟度階段；右一欄對應 HR 選用育留場景。每個 Session 至少落在一個 Phase 和一個場景標籤。</div>
+      <div class="fwmap-grid">
+        <div class="fwmap-cell">
+          <div class="fwmap-cell-label">Phase I · 認知建立</div>
+          <div class="fwmap-cell-items">
+            <span>M1</span><span>AI趨勢</span><span>M2</span><br>
+            <br>
+            為什麼 HR 必須轉型、AI 是什麼、觀念重塑、治理直覺建立。<br>先破後立——拆除舊認知框架，再裝新的。
+          </div>
+        </div>
+        <div class="fwmap-cell">
+          <div class="fwmap-cell-label">Phase II · 工具實作</div>
+          <div class="fwmap-cell-items">
+            <span>M3</span><span>M4</span><span>M8</span><span>M5</span><span>M6</span><span>M7</span><br>
+            <br>
+            Prompt 框架、招募 ＋ 面試、溝通製作物、RAG 知識庫、薪酬分析、人才九宮格。<br>有了認知，才有工具，才能落地。
+          </div>
+        </div>
+        <div class="fwmap-cell">
+          <div class="fwmap-cell-label">Phase III · 落地啟動</div>
+          <div class="fwmap-cell-items">
+            <span>M9</span><span>M10+11</span><br>
+            <br>
+            變革管理、帶著組織一起動、共創行動清單、陪跑啟動。<br>個人會用還不夠，組織要一起動。
+          </div>
+        </div>
+        <div class="fwmap-cell">
+          <div class="fwmap-cell-label">HR 選用育留 × Session</div>
+          <div class="fwmap-cell-items">
+            <span style="background:#c9a875;color:#5a3d1a">選</span> M4 — 招募面試<br>
+            <span style="background:#c9a875;color:#5a3d1a">用</span> M3/M4 — Prompt + JD<br>
+            <span style="background:#c9a875;color:#5a3d1a">育</span> M5 — RAG 知識庫<br>
+            <span style="background:#c9a875;color:#5a3d1a">留</span> M6/M7/M8/M9
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TWO-DAY OUTLINE ══════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">Two-Day Course · v6 Full Outline</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">兩 天 課 v6 完 整 大 綱</div>
+      <p class="section-lede">Day 1 奠基概念工具、Day 2 深度場景實戰。<br>每天 390 min 教學 ＋ 90 min 休息（含午餐）= 8 小時全天。兩天結構對稱，共 12 個 Session。</p>
+    </div>
+
+    <div class="days-wrap">
+      <div class="days-head">
+        <div class="days-title">兩天課 · <em>初到中階</em>　·　共 14 小時教學　·　12 Session</div>
+        <div class="days-pill">Beginner → Intermediate · 14 hr · v6</div>
+      </div>
+
+      <div class="days-cols">
+
+        <!-- ════ DAY 1 ════════════════════════════════════ -->
+        <div class="day-col">
+          <div class="day-head">
+            <div class="day-num">I</div>
+            <div class="day-name">Day 1 ｜ 看清 AI　學會用 AI</div>
+          </div>
+          <div class="day-claim">
+            從「AI 焦慮的旁觀者」到「能用工具、懂規則、會表達」的 HR 實踐者。<br>
+            Day 1 結束，學員已完成趨勢認知、觀念重塑、Prompt 基礎、招募實作、溝通製作物——帶著真實產出回家。
+          </div>
+          <div class="day-total">390 min 教學 · 09:00 – 17:00 · 6 Session</div>
+
+          <!-- M1 -->
+          <div class="mod cog">
+            <div class="mod-meta">
+              <div class="mod-time">09:00 – 10:00 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-c">Phase I 認知</span>
+              </div>
+            </div>
+            <div class="mod-title">M1 · HR 為什麼非變不可：三個現實 ＋ 藍圖簡介</div>
+            <div class="mod-desc">
+              <strong>開場定場的 60 分鐘。</strong>用三個現實數字 ＋ 三個前瞻風險，直接回答「我為什麼要花兩天學這個」。<br><br>
+              · 三個現實（WEF / McKinsey 數據）＋ 三個前瞻風險<br>
+              · 本課想解決的三個 HR 問題（選 / 用 / 育 / 留 × AI 落點）<br>
+              · <strong>Agentic HR 五階段藍圖 10-15 min 全景簡介</strong>（讓學員知道「兩天後我在哪個位置」）<br>
+              · 現場 callout 課前自診結果分布——讓每位學員感受到「這課是為我設計的」
+            </div>
+          </div>
+
+          <div class="break-indicator">10:00 – 10:15 　·　 休息 15 min</div>
+
+          <!-- NEW: AI 趨勢 + 治理 -->
+          <div class="mod new-sess">
+            <div class="mod-meta">
+              <div class="mod-time">10:15 – 11:15 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-c">Phase I 認知</span>
+                <span class="mod-tag new-tag">v6 全新 Session</span>
+              </div>
+            </div>
+            <div class="mod-title">★ AI 趨勢全景 ＋ 治理概論 <span class="mod-badge v6">全新</span></div>
+            <div class="mod-desc">
+              <strong>v6 新增。</strong> 原 M9 的治理部分從 Day 2 提前到這裡，與 AI 趨勢合併成 60 min 的「認知 ＋ 合規」雙保險。在碰觸任何工具之前，先建立眼界 ＋ 護欄。<br>
+              <div class="sub-block">
+                <strong>AI 趨勢（30 min · 互動討論式）</strong><br>
+                · WEF 未來就業報告關鍵數字<br>
+                · Gen AI → Agentic AI 進化軸線；台灣中小企業 AI 採用現況（真實數據）<br>
+                · HR 在這個轉型中的獨特位置——不是被取代的那個<br>
+                <em>設計：10 min 短片觀看 → 10 min 小組討論「你的組織在哪個位置」→ 10 min CJ 點評收斂</em>
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>治理概論（30 min · 速覽 ＋ 工具）</strong><br>
+                · 合規地圖快掃（台 / 美 / 歐 三地一頁圖）<br>
+                · HITL 三層護欄概念建立（Human-in-the-Loop：何時要有人介入）<br>
+                · 個資紅線清單（HR 最常踩的五個坑）<br>
+                · 中小企業 AI Charter 3 頁模板介紹——學員拿走後可直接填
+              </div>
+            </div>
+            <div class="rt-note">講師手冊需明確標示三個「參與形式切換點」，避免連續講授超過 15 min（Red Team 建議）。</div>
+          </div>
+
+          <!-- M2 -->
+          <div class="mod cog">
+            <div class="mod-meta">
+              <div class="mod-time">11:30 – 12:30 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-c">Phase I 認知</span>
+              </div>
+            </div>
+            <div class="mod-title">M2 · AI 是新型勞動力：觀念重塑與三大陷阱</div>
+            <div class="mod-desc">
+              <strong>認知最後一塊拼圖。</strong>下午開始工具實作前，先把認知框架徹底定位清楚。<br><br>
+              · AI 作為「新型勞動力」的框架重構——不是工具、不是威脅，是需要管理的協作方<br>
+              · Gen AI vs Agentic AI 邊界劃定（理解這個才知道「什麼工具適合什麼場景」）<br>
+              · 三大陷阱深挖：<strong>盲目接受</strong>（AI 說什麼信什麼）、<strong>驗證稅</strong>（反而比以前更累）、<strong>文化債務</strong>（工具跑了，人卻沒跟上）<br>
+              · 兩大法律風險種子預警（為下午合規應用埋伏筆）<br>
+              <em>設計：三大陷阱以「HR 真實情境」案例帶入，每個陷阱配一個可立即識別的信號。</em>
+            </div>
+          </div>
+
+          <div class="break-indicator">12:30 – 13:30 　·　 午餐 60 min</div>
+
+          <!-- M3 -->
+          <div class="mod tool">
+            <div class="mod-meta">
+              <div class="mod-time">13:30 – 14:30 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-t">Phase II 工具</span>
+              </div>
+            </div>
+            <div class="mod-title">M3 · Prompt 五步驟框架：兩天工具實作的共同語言</div>
+            <div class="mod-desc">
+              <strong>所有後續工具 Session 的共同地基。</strong> 角色 / 情境 / 指令 / 格式 / 評核——這五個元素在 M4 ~ M9 的每一個場景中都會反覆出現。<br><br>
+              · Prompt 五步驟框架完整說明<br>
+              · 現場練 ①：<strong>會議紀錄整理</strong>（最 universal 的起步場景）<br>
+              · 現場練 ②：<strong>JD 初稿生成</strong>（直接銜接 M4 招募實作）<br>
+              · 每個 Prompt 學員現場跑、CJ 現場點評——重點是「看懂如何迭代」，不是第一次就完美
+            </div>
+          </div>
+
+          <div class="break-indicator">14:30 – 14:45 　·　 休息 15 min</div>
+
+          <!-- M4 -->
+          <div class="mod tool">
+            <div class="mod-meta">
+              <div class="mod-time">14:45 – 16:00 　·　 75 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag suyl">選</span>
+                <span class="mod-tag suyl">用</span>
+                <span class="mod-tag phase-t">Phase II 工具</span>
+                <span class="mod-tag new-tag">v6 縮至 75 min</span>
+              </div>
+            </div>
+            <div class="mod-title">M4 · 選 ＋ 用：招募與面試流程實作</div>
+            <div class="mod-desc">
+              <strong>台灣 HR 最關心的場景。</strong> v6 從 90 min 壓縮至 75 min——刪去過長的分析示範，保留核心工具操作。進階 Sourcing 自動化移至進階班。<br>
+              <div class="sub-block">
+                <strong>選（35 min）—— 找對的人</strong><br>
+                · JD 自動生成（人機協作 JD 七欄結構）<br>
+                · AI 輔助履歷篩選（含偏見檢查三步驟——這是合規護欄，不是可選項）<br>
+                · 三層次招募 KPI 設定
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>用（40 min）—— 問對的問題</strong><br>
+                · 行為面試題庫生成（STAR 結構 × 職能點）<br>
+                · 面試流程三段檢核表<br>
+                · Offer Letter 初稿生成
+              </div>
+            </div>
+          </div>
+
+          <!-- M8 moved to Day 1 -->
+          <div class="mod tool" style="border-left-color: var(--teal);">
+            <div class="mod-meta">
+              <div class="mod-time">16:00 – 17:00 　·　 60 min（含 M4 尾段銜接，實際教學 75 min）</div>
+              <div class="mod-tags">
+                <span class="mod-tag suyl">留</span>
+                <span class="mod-tag phase-t">Phase II 工具</span>
+                <span class="mod-tag new-tag">v6 移至 Day 1 · 75 min</span>
+              </div>
+            </div>
+            <div class="mod-title">M8 · 員工溝通文案 ＋ 製作物：HR 的「日常工廠」 <span class="mod-badge moved">從 Day 2 移來</span></div>
+            <div class="mod-desc">
+              <strong>Day 1 以成就感收尾的設計。</strong> 低門檻、高產出，學員帶著「今天做出了真實東西」的感覺回家。<br>
+              <div class="sub-block">
+                <strong>① 社群文案（20 min · 學員產出可用品）</strong><br>
+                用 Claude / Gemini 寫員工活動公告、招募貼文、內部社群更新；LINE / Slack / Teams 語氣調整三件套
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>② 圖像 / 海報生成（25 min · 學員產出可用品）</strong><br>
+                用 Canva AI / Adobe Express / Ideogram 生成活動海報、KV、Social Card
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>③ 一系列活動規劃（30 min · CJ 示範樣板，學員回去 fork）</strong><br>
+                員工敬業活動的完整「文案 ＋ 視覺 ＋ 時程」一鍵生成包<br>
+                <em>設計：不要求現場產出，重點是「看懂工作流、拿樣板回去複製」</em>
+              </div>
+              <br>
+              <strong>核心設計邏輯：</strong>三段不是獨立技能，是一條工作流——學完能把零散工具串成 HR 部門的「日常製作工廠」。
+            </div>
+          </div>
+
+          <div class="time-check">
+            <strong>DAY 1 時間驗算 ✓</strong><br>
+            M1(60) + AI趨勢治理(60) + M2(60) + M3(60) + M4(75) + M8(75) = <strong>390 min ✓</strong><br>
+            休息 2×15 + 午餐 60 = 90 min　·　總計 480 min = 8 hr ✓
+          </div>
+        </div>
+
+        <!-- ════ DAY 2 ════════════════════════════════════ -->
+        <div class="day-col">
+          <div class="day-head">
+            <div class="day-num">II</div>
+            <div class="day-name">Day 2 ｜ 深度操作　落地啟動</div>
+          </div>
+          <div class="day-claim">
+            從「能用工具」到「帶著組織一起動」。<br>
+            Day 2 以學習方法開場暖機，依序完成育留核心場景，最後以共創行動清單 ＋ 陪跑啟動儀式收尾——確保學員下課後有明確的 30 天行動計劃。
+          </div>
+          <div class="day-total">390 min 教學 · 09:00 – 17:00 · 6 Session</div>
+
+          <!-- 學習方法破冰 -->
+          <div class="mod warm">
+            <div class="mod-meta">
+              <div class="mod-time">09:00 – 09:45 　·　 45 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag rest-tag">Day 2 開場暖機</span>
+                <span class="mod-tag new-tag">v6 全新 Session</span>
+              </div>
+            </div>
+            <div class="mod-title">★ AI 時代的學習方法 ＋ 短影片破冰 <span class="mod-badge v6">全新</span></div>
+            <div class="mod-desc">
+              <strong>Day 2 的大腦切換儀式。</strong> 讓學員從「昨天學了什麼」平順過渡到「今天要深度操作」，同時處理晚到者的緩衝需求。<br>
+              <div class="sub-block">
+                <strong>短影片觀賞（10 min）</strong><br>
+                精選 1 支關於 AI 時代知識工作者學習模式的影片（CJ 選定，可按年份換新）
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>小組反思討論（20 min）</strong><br>
+                討論問題：「你現在怎麼學新工具？有什麼需要調整？」→ 每組 1 分鐘分享
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>個人學習地圖定位（15 min）</strong><br>
+                CJ 介紹「AI 時代四種學習姿態」框架，學員選定自己的當前位置與目標位置<br>
+                <em>設計意圖：理論先行讓大腦進入「主動吸收模式」；互動段也讓晚到者有緩衝時間進場。</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="break-indicator">09:45 – 10:00 　·　 轉場緩衝 15 min（或含在開場段）</div>
+
+          <!-- M5 moved to Day 2 -->
+          <div class="mod tool">
+            <div class="mod-meta">
+              <div class="mod-time">10:00 – 11:15 　·　 75 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag suyl">育</span>
+                <span class="mod-tag phase-t">Phase II 工具</span>
+                <span class="mod-tag new-tag">v6 移至 Day 2</span>
+              </div>
+            </div>
+            <div class="mod-title">M5 · 育：知識庫 RAG 應用 <span class="mod-badge moved">從 Day 1 移來</span></div>
+            <div class="mod-desc">
+              <strong>為什麼移到 Day 2？</strong> RAG 的 System Prompt 設計需要 M3 Prompt 框架打底。Day 2 學員已完整消化 M3，RAG 才能真正理解而非死背步驟。<br><br>
+              · RAG 概念速覽（什麼是向量嵌入、為什麼比 Fine-tuning 好用——1 min 白話版）<br>
+              · 工具地圖：NotebookLM / Claude Projects / Gemini Gems 三選一適用場景<br>
+              · <strong>現場示範</strong>：30 頁員工手冊 → 新人自助問答系統（完整跑通）<br>
+              · 什麼能餵、什麼不能餵（個資紅線——和 Day 1 治理概論呼應）<br>
+              · <strong>學員實作</strong>：用自己帶來的一份政策文件跑通 RAG（無文件者使用課程提供匿名範本）
+            </div>
+          </div>
+
+          <div class="break-indicator">11:15 – 11:30 　·　 休息 15 min</div>
+
+          <!-- M6 -->
+          <div class="mod tool">
+            <div class="mod-meta">
+              <div class="mod-time">11:30 – 12:45 　·　 75 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag suyl">留</span>
+                <span class="mod-tag phase-t">Phase II 工具</span>
+              </div>
+            </div>
+            <div class="mod-title">M6 · 留場景一：薪酬內外部落點分析</div>
+            <div class="mod-desc">
+              <strong>HR 主管最難開口的場景——用數據說話，不用靠直覺爭預算。</strong><br><br>
+              · 內部公平性分析：P25 / P50 / P75 異常點 ＋ 性別年齡交叉分析<br>
+              · 外部競爭力對標（如何在沒有 Radford 的情況下做）<br>
+              · 個資紅線清單（薪酬數據的合規邊界）<br>
+              · <strong>一頁紙「關鍵職位薪酬落點分析」產出</strong>（學員帶走可直接用）<br>
+              <em>分析示範段精簡，確保學員有 30 min 以上操作時間。</em>
+            </div>
+          </div>
+
+          <div class="break-indicator">12:45 – 13:45 　·　 午餐 60 min</div>
+
+          <!-- M7 擴至 75 min -->
+          <div class="mod land">
+            <div class="mod-meta">
+              <div class="mod-time">13:45 – 15:00 　·　 75 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag suyl">留</span>
+                <span class="mod-tag phase-l">Phase III 落地</span>
+                <span class="mod-tag new-tag">v6 擴至 75 min</span>
+              </div>
+            </div>
+            <div class="mod-title">M7 · 留場景二：AI × 人才九宮格 2.0</div>
+            <div class="mod-desc">
+              <strong>九宮格升級版——把「AI 適應力」納入評估軸，讓人才盤點跟上時代。</strong> v6 從 60 min 還原為 75 min，兩版報告都完整展開。<br><br>
+              · 縱軸升級：原「潛力」→「AI 適應力 ＋ 學習敏捷度」（有更強的預測效度）<br>
+              · 九格定義與四種重點人才（需加速 / 需培育 / 需重置 / 需留觀）<br>
+              · <strong>CEO 版報告</strong>：整體人才風險 ＋ 策略人才缺口<br>
+              · <strong>主管版報告</strong>：team 內各人的發展建議 ＋ 對話腳本<br>
+              · HITL 對「淘汰」標籤的三方覆核機制（這是治理護欄，不是可選設計）<br>
+              <em>v6 還原兩版完整示範，並留 20 min 學員操作。</em>
+            </div>
+          </div>
+
+          <div class="break-indicator">15:00 – 15:15 　·　 休息 15 min</div>
+
+          <!-- M9 -->
+          <div class="mod land">
+            <div class="mod-meta">
+              <div class="mod-time">15:15 – 16:15 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-l">Phase III 落地</span>
+                <span class="mod-tag new-tag">v6 擴至 60 min</span>
+              </div>
+            </div>
+            <div class="mod-title">M9 · 變革管理：帶著組織一起動</div>
+            <div class="mod-desc">
+              <strong>個人會用還不夠，組織要一起動。</strong> 治理部分已獨立移至 Day 1 新 Session，本模組聚焦「如何帶人，而非帶工具」。<br>
+              <div class="sub-block">
+                <strong>分層培訓設計（20 min）</strong><br>
+                · 依 AI 成熟度四層次規劃不同深度的培訓路徑<br>
+                · 各層次的學習目標與評核方式（如何讓老闆信服這是嚴肅的培訓，不是玩具）
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>文化債務修復 ＋ 抗拒對話（25 min）</strong><br>
+                · 三情境腳本演練：「我不信 AI」/ 「太複雜了」/ 「法務說不行」<br>
+                · 文化阻力轉化為試點機會的四步驟——把「反對者」變「共同設計者」
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>AI Advisory mini（15 min）</strong><br>
+                · 與 CEO / CIO / CFO 對齊期待的三個切入提問<br>
+                · 30 秒電梯版本練習（學員兩兩配對）
+              </div>
+            </div>
+            <div class="rt-note">M9 結尾預留 5 min「個人 30 天行動清單草稿填寫」——讓學員帶著半成品進 M10 共創，避免共創從零開始（Red Team 建議）。</div>
+          </div>
+
+          <!-- M10 + M11 -->
+          <div class="mod coach">
+            <div class="mod-meta">
+              <div class="mod-time">16:15 – 17:15 　·　 60 min</div>
+              <div class="mod-tags">
+                <span class="mod-tag phase-l">Phase III 落地</span>
+                <span class="mod-tag new-tag">v6 M10+M11 合併</span>
+              </div>
+            </div>
+            <div class="mod-title">M10+M11 · 共創工作坊 ＋ 陪跑啟動儀式</div>
+            <div class="mod-desc">
+              <strong>兩天課的收尾，也是 90 天陪跑的起點。</strong> 這 60 min 不是「結束」，是「啟動」。<br>
+              <div class="sub-block">
+                <strong>共創工作坊（45 min）</strong><br>
+                · ① 三年策略一頁紙（各組 8 min 完成——帶著 M9 草稿，精煉不是新建）<br>
+                · ② 30 天行動清單精煉（3 任務 × 4 欄結構：任務 / 負責人 / 完成標準 / KPI 影響）<br>
+                · ③ 組間交叉回饋（業務主管視角的 3 個提問——強迫學員用「對業務的影響」語言描述 AI 行動）
+              </div>
+              <div class="sub-block" style="margin-top:10px">
+                <strong>陪跑啟動儀式（15 min）</strong><br>
+                · 90 天陪跑機制說明：雙週 Office Hour ＋ 月度共學社群 ＋ 季度治理復盤<br>
+                · <strong>30 天承諾卡簽署</strong>（KPI 三維度：業務影響 ＋ 採用率 ＋ 治理完成度）<br>
+                · 學習夥伴結對（2 人一組，互相督促）<br>
+                · <strong>進階班預告</strong>：90 天陪跑完成者享 20% 早鳥 ＋ priority seating——商業誘因設計讓學員自然往上流
+              </div>
+            </div>
+          </div>
+
+          <div class="time-check">
+            <strong>DAY 2 時間驗算 ✓</strong><br>
+            學習方法(45) + M5(75) + M6(75) + M7(75) + M9(60) + M10+11(60) = <strong>390 min ✓</strong><br>
+            休息 2×15 + 午餐 60 = 90 min　·　總計 480 min = 8 hr ✓
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ADVANCED CLASS ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-header-en">Advanced One-Day · Architecture in Action</div>
+      <div class="section-header-line"></div>
+      <div class="section-header-zh">進 階 班 一 日 課 · 動 手 蓋 架 構</div>
+      <p class="section-lede">
+        門檻降為「完成兩天課即可報名」，有 90 天陪跑經驗的學員享優惠 ＋ priority seating。<br>
+        主軸不變：<strong>從會用 AI，到設計給整個組織用的 AI。</strong><br>
+        Agentic HR 架構實作——一個人的工具能力，升級為全公司的 AI 基礎設施。
+      </p>
+    </div>
+    <div class="adv-wrap">
+      <div class="adv-head">
+        <div class="adv-head-left">
+          <div class="adv-tag">Advanced Class · Open to All Two-Day Graduates</div>
+          <div class="adv-title">Agentic HR：從個人工具到組織架構</div>
+          <div class="adv-en">From Personal Tools to Organizational AI Infrastructure</div>
+        </div>
+        <div class="adv-pill">1 Full Day · 7 hr · Advanced</div>
+      </div>
+      <div class="adv-body">
+        <div class="adv-prereq">
+          <strong>報名門檻</strong>：完成兩天初到中階課程即可報名。<br>
+          <strong>商業誘因設計</strong>：完成 90 天陪跑的學員享 <em>20% 早鳥優惠 ＋ priority seating ＋ 校友 mentor 名額</em>；未完成陪跑也歡迎報名，但建議補做 30 天行動清單以提升課程吸收度。<br>
+          <strong>學員定位</strong>：已有「個人 HR AI 工具實作經驗」，要進一步「為整個 HR 部門 / 全公司設計 AI 架構」的 HR 主管 / CHRO。
+        </div>
+        <div class="adv-modules">
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A1</span>
+              <span class="adv-mod-time">09:00 – 10:00 　·　 60 min</span>
+            </div>
+            <div class="adv-mod-title">學員自帶案例分享 ＋ 進階班定位</div>
+            <div class="adv-mod-desc">學員輪流報告 90 天落地成果（每人 3 min）或 30 天行動清單；CJ 分類整理「卡關共通點」作為本日活素材；正式定位：<em>從會用 AI，到設計給整個組織用的 AI</em>。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A2</span>
+              <span class="adv-mod-time">10:15 – 11:30 　·　 75 min</span>
+            </div>
+            <div class="adv-mod-title">Agentic HR 五階段藍圖深入</div>
+            <div class="adv-mod-desc">兩天課的 10 分鐘簡介在這裡展開為完整一場：<strong>階段 1 共識營 → 階段 2 數據編織 → 階段 3 跨職能驗證 → 階段 4 深度整合 → 階段 5 組織智能沉澱</strong>。每階段的失敗模式與 Go/No-go 閘門。學員定位自己組織目前在哪一階段。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A3</span>
+              <span class="adv-mod-time">11:30 – 12:30 　·　 60 min</span>
+            </div>
+            <div class="adv-mod-title">多代理招募架構設計</div>
+            <div class="adv-mod-desc">從單一 ChatGPT 工具到多代理協作：<strong>招募代理 ＋ 合規代理 ＋ IT 佈署代理</strong>。多代理 vs 超級代理的取捨；例外管理機制設計；現場跑通一個三代理協作流程。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A4</span>
+              <span class="adv-mod-time">13:30 – 14:45 　·　 75 min</span>
+            </div>
+            <div class="adv-mod-title">End-to-End 招募自動化實作</div>
+            <div class="adv-mod-desc">從 JD 發佈到 Offer 寄送的完整自動化流程：<strong>Sourcing → Screening → Interview Scheduling → Reference Check → Offer Generation → IT Provisioning</strong>。Zapier / n8n 整合實作；HITL 介入點佈署（哪些步驟必須有人過）。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A5</span>
+              <span class="adv-mod-time">14:45 – 15:45 　·　 60 min</span>
+            </div>
+            <div class="adv-mod-title">預測性人才分析：離職與接班預測</div>
+            <div class="adv-mod-desc">員工敬業度文本分析升級到預測模型；離職風險預測的特徵工程；<strong>IBM 95% 準確率模型的可複製版本</strong>；接班人預警機制；數位雙生（Digital Twin）入門概念。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A6</span>
+              <span class="adv-mod-time">16:00 – 17:00 　·　 60 min</span>
+            </div>
+            <div class="adv-mod-title">AI Advisory 完整實戰：與 CEO / CIO / CFO 三方對話</div>
+            <div class="adv-mod-desc">兩天課的 mini-section 在這裡展開：<strong>三方話術完整框架</strong>（對 CEO 講業務、對 CIO 講治理、對 CFO 講 ROI）；30 秒電梯版本；現場分組演練（學員輪流扮演 HR / CEO / CIO 三方）；爭取 AI 預算的提案結構。</div>
+          </div>
+          <div class="adv-mod">
+            <div class="adv-mod-meta">
+              <span class="adv-mod-code">A7</span>
+              <span class="adv-mod-time">17:00 – 17:45 　·　 45 min</span>
+            </div>
+            <div class="adv-mod-title">產出：組織 AI 治理 Charter v2.0 ＋ 結業</div>
+            <div class="adv-mod-desc">把兩天課的 Charter v0.1 升級為 v2.0：加入多代理治理、預測模型倫理、跨職能稽核機制；<strong>每位學員產出一份可上董事會的 Charter v2.0 草案</strong>；結業合照 ＋ 後續校友網絡介紹。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RELATIONSHIP ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="rel-wrap">
+      <div class="rel-inner">
+        <div class="rel-header">
+          <div class="rel-tag">How They Connect · 完整學習生態</div>
+          <h2 class="rel-title">從 Toolkit 到 Charter v2.0<em>——</em>三個 Tier 的學習旅程</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;gap:16px;align-items:center;margin-top:32px">
+          <div class="rel-box">
+            <div class="rel-box-tag">Tier 0 · 免費資產</div>
+            <div class="rel-box-name">課前 Toolkit</div>
+            <div class="rel-box-meta">線上 · 約 1 hr 自評</div>
+            <div class="rel-box-text">課前 7 天寄出，個人雷達 ＋ 部門斷層。<strong style="color:#e8c97c">沒報名也帶得走</strong>——這是有意設計的免費獲客資產。</div>
+          </div>
+          <div class="rel-arrow">
+            <span class="rel-arrow-line">→</span>
+            <span class="rel-arrow-label">7 天</span>
+          </div>
+          <div class="rel-box">
+            <div class="rel-box-tag">Tier 1 · 主要營收</div>
+            <div class="rel-box-name">兩天初到中階</div>
+            <div class="rel-box-meta">14 hr · 選用育留 × 三 Phase · v6</div>
+            <div class="rel-box-text">學員<strong style="color:#e8c97c">從零到能用</strong>——下週一就能跑 5 個 HR AI 場景。產出：30 天行動清單 ＋ Charter v0.1 ＋ 90 天陪跑資格。</div>
+          </div>
+          <div class="rel-arrow">
+            <span class="rel-arrow-line">→</span>
+            <span class="rel-arrow-label">90 天<br>陪跑</span>
+          </div>
+          <div class="rel-box">
+            <div class="rel-box-tag">Tier 2 · 高客單回購</div>
+            <div class="rel-box-name">進階班一日</div>
+            <div class="rel-box-meta">7 hr · Agentic 架構實作</div>
+            <div class="rel-box-text">學員<strong style="color:#e8c97c">從會用到能設計</strong>——把個人工具升級為部門架構。產出：多代理流程 ＋ Charter v2.0。</div>
+          </div>
+        </div>
+        <div class="biz-note">
+          <div class="biz-note-tag">v6 Business Logic · 商業邏輯</div>
+          <div class="biz-note-text">
+            Tier 0 是<em>免費獲客資產</em>（toolkit-as-gift，沒報名也帶得走）<br>
+            Tier 1 是<em>主要營收</em>（兩天課 ＋ 90 天陪跑——後者提高黏著度與進階班轉換率）<br>
+            Tier 2 是<em>高客單回購</em>——商業誘因（折扣 ＋ priority ＋ mentor 名額）讓 Tier 1 學員自然往上流，<br>而非用門檻擋人。降低進階班報名障礙，同時保護課程品質。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    HR × AI · <span>Course Architecture v6</span> · CJ Kuo · 榕耀管理顧問 · 2026.05.26
+  </footer>
+
+</div>
+</body>
+</html>
