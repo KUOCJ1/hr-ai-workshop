@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR × AI 領導力課程 · 榕耀管理顧問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 開源宋體 (LXGW WenKai TC) · Plus Jakarta Sans · Space Grotesk · JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+   調性：科技感 + 俐落  /  對象：20–30 歲上班族
+   主色：深灰藍底  /  強調：亮青 + 保留少量金
+══════════════════════════════════════ */
+:root {
+  /* ── 字體 ── */
+  --f-zh:   "LXGW WenKai TC", "Noto Serif TC", serif;   /* 中文：開源宋體 */
+  --f-en:   "Plus Jakarta Sans", sans-serif;              /* 英文標題：現代感 */
+  --f-mono: "JetBrains Mono", monospace;                  /* 標籤 / 時間 */
+
+  /* ── 尺寸 token ── */
+  --eye:  0.9vw;
+  --xl:   5.0vw;
+  --lg:   3.6vw;
+  --md:   2.6vw;
+  --en:   1.7vw;
+  --body: 1.3vw;
+  --sm:   1.02vw;
+  --xs:   0.82vw;
+  --ph:   5vw;
+  --pv:   3.2vw;
+  --gap:  1.1vw;
+  --r:    4px;   /* border-radius */
+
+  /* ── 顏色 ── */
+  /* 背景系 */
+  --bg-base:  #0d1117;   /* GitHub-dark 風格深藍灰 */
+  --bg-card:  rgba(255,255,255,.04);
+  --bg-card2: rgba(255,255,255,.07);
+
+  /* 主要文字 */
+  --tx-hi:   #f0f4f8;   /* 高亮文字 */
+  --tx-mid:  #a8b8cc;   /* 中等文字 */
+  --tx-lo:   #5a6a7a;   /* 暗淡標籤 */
+
+  /* 強調色：亮青藍 */
+  --cyan:    #38bdf8;
+  --cyan-d:  #0ea5e9;
+  --cyan-bg: rgba(56,189,248,.1);
+  --cyan-bd: rgba(56,189,248,.28);
+
+  /* 金色（降比重，僅用於點綴） */
+  --gold:    #c9a84c;
+  --gold-bg: rgba(201,168,76,.08);
+  --gold-bd: rgba(201,168,76,.25);
+
+  /* 功能色 */
+  --red:     #f87171;
+  --red-bg:  rgba(248,113,113,.08);
+  --red-bd:  rgba(248,113,113,.25);
+  --purple:  #a78bfa;
+  --pur-bg:  rgba(167,139,250,.08);
+  --pur-bd:  rgba(167,139,250,.25);
+  --green:   #34d399;
+  --grn-bg:  rgba(52,211,153,.08);
+  --grn-bd:  rgba(52,211,153,.22);
+  --orange:  #fb923c;
+  --ora-bg:  rgba(251,146,60,.08);
+  --ora-bd:  rgba(251,146,60,.25);
+  --teal:    #2dd4bf;
+  --tel-bg:  rgba(45,212,191,.08);
+  --tel-bd:  rgba(45,212,191,.25);
+
+  /* 邊線 */
+  --bd:      rgba(255,255,255,.1);
+  --bd-hi:   rgba(255,255,255,.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%;
+  background: #060a0f;
+  font-family: var(--f-zh);
+  overflow: hidden;
+}
+
+/* ── Stage / Deck ── */
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#deck  { position: relative; }
+
+/* ── Slide ── */
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: var(--pv) var(--ph);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateX(2vw);
+  transition: opacity .38s ease, transform .38s ease;
+  background: var(--bg-base);
+}
+.slide.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+.slide.out    { opacity: 0; transform: translateX(-2vw); }
+
+/* ── 背景變體 ── */
+.bg-cyan   { background: linear-gradient(135deg, #061922 0%, var(--bg-base) 55%); }
+.bg-purple { background: linear-gradient(135deg, #120d1e 0%, var(--bg-base) 55%); }
+.bg-red    { background: linear-gradient(135deg, #1a0a0a 0%, var(--bg-base) 55%); }
+.bg-gold   { background: linear-gradient(135deg, #16110a 0%, var(--bg-base) 55%); }
+.bg-green  { background: linear-gradient(135deg, #081812 0%, var(--bg-base) 55%); }
+.bg-teal   { background: linear-gradient(135deg, #061614 0%, var(--bg-base) 55%); }
+
+/* ── 頂部發光線（替代舊角標） ── */
+.slide::before {
+  content: "";
+  position: absolute; top: 0; left: var(--ph); right: var(--ph);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--cyan), transparent);
+  opacity: .35;
+}
+.bg-gold::before  { background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.bg-purple::before{ background: linear-gradient(to right, transparent, var(--purple), transparent); }
+.bg-red::before   { background: linear-gradient(to right, transparent, var(--red), transparent); }
+.bg-teal::before  { background: linear-gradient(to right, transparent, var(--teal), transparent); }
+
+/* ── 頁碼 ── */
+.pg {
+  position: absolute; top: .9vw; right: var(--ph);
+  font-family: var(--f-mono); font-size: var(--xs);
+  letter-spacing: .22em; color: var(--tx-lo);
+}
+
+/* ════════════════
+   TYPOGRAPHY
+════════════════ */
+.eye {
+  font-family: var(--f-mono);
+  font-size: var(--eye); letter-spacing: .55em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1.1vw;
+}
+.eye.gold   { color: var(--gold); }
+.eye.purple { color: var(--purple); }
+.eye.teal   { color: var(--teal); }
+.eye.red    { color: var(--red); }
+
+.t-xl {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--xl); line-height: 1.1;
+  color: var(--tx-hi); margin-bottom: .5vw;
+  letter-spacing: -.01em;
+}
+.t-lg {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--lg); line-height: 1.15;
+  color: var(--tx-hi); margin-bottom: .4vw;
+}
+.t-md {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--md); line-height: 1.2;
+  color: var(--tx-hi); margin-bottom: .35vw;
+}
+.t-en {
+  font-family: var(--f-en); font-weight: 300;
+  font-size: var(--en); color: var(--tx-mid);
+  margin-bottom: 1.4vw; letter-spacing: .01em;
+}
+.t-sub {
+  font-size: var(--body); color: var(--tx-mid);
+  line-height: 1.72; font-weight: 300;
+}
+
+.accent  { color: var(--cyan); }
+.gold-t  { color: var(--gold); }
+.red-t   { color: var(--red); }
+.pur-t   { color: var(--purple); }
+.teal-t  { color: var(--teal); }
+
+/* 分隔線 */
+.div { display: flex; align-items: center; gap: .8vw; margin: .8vw 0 1.5vw; }
+.div-l { height: 1px; background: linear-gradient(to right, var(--cyan), transparent); flex: 1; max-width: 5vw; opacity: .6; }
+.div-d { width: .5vw; height: .5vw; border-radius: 50%; background: var(--cyan); flex-shrink: 0; opacity: .7; }
+
+/* ════════════════
+   LAYOUT
+════════════════ */
+.grow  { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+.rows  { display: flex; flex-direction: column; gap: var(--gap); }
+
+/* ════════════════
+   STAT BAR
+════════════════ */
+.stat-bar {
+  display: flex;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.si {
+  flex: 1; padding: 1vw .5vw; text-align: center;
+  border-right: 1px solid var(--bd);
+}
+.si:last-child { border-right: none; }
+.si-n {
+  font-family: var(--f-en); font-weight: 700;
+  font-size: 3.5vw; color: var(--cyan);
+  line-height: 1; margin-bottom: .3vw;
+}
+.si-l {
+  font-family: var(--f-mono); font-size: var(--xs);
+  letter-spacing: .22em; color: var(--tx-lo); text-transform: uppercase;
+}
+
+/* ════════════════
+   PILLARS
+════════════════ */
+.pil-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9vw; }
+.pil {
+  padding: 1.5vw 1.1vw;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  background: var(--bg-card);
+  text-align: center;
+  transition: all .28s;
+}
+.pil:hover {
+  border-color: var(--cyan-bd);
+  background: var(--cyan-bg);
+  transform: translateY(-.25vw);
+}
+.p-n {
+  font-family: var(--f-en); font-weight: 700;
+  font-size: 2.6vw; color: var(--cyan);
+  line-height: 1; margin-bottom: .5vw;
+}
+.p-z {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--body); color: var(--tx-hi); margin-bottom: .25vw;
+}
+.p-e {
+  font-family: var(--f-en); font-size: var(--xs);
+  color: var(--cyan); margin-bottom: .6vw; opacity: .75;
+}
+.p-d { font-size: var(--sm); color: var(--tx-mid); line-height: 1.62; }
+
+/* ════════════════
+   POINT LIST
+════════════════ */
+.pts { display: flex; flex-direction: column; gap: .75vw; }
+.pt  {
+  display: flex; align-items: flex-start; gap: .9vw;
+  padding: .8vw 1.1vw;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  background: var(--bg-card);
+  transition: all .22s;
+}
+.pt:hover { border-color: var(--bd-hi); background: var(--bg-card2); }
+.pt.tl  { border-left: 2px solid var(--teal); }   .pt.tl:hover  { border-color: var(--tel-bd); background: var(--tel-bg); }
+.pt.cr  { border-left: 2px solid var(--red); }    .pt.cr:hover  { border-color: var(--red-bd); background: var(--red-bg); }
+.pt.pu  { border-left: 2px solid var(--purple); } .pt.pu:hover  { border-color: var(--pur-bd); background: var(--pur-bg); }
+.pt.cy  { border-left: 2px solid var(--cyan); }   .pt.cy:hover  { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+.pn {
+  font-family: var(--f-en); font-weight: 700;
+  font-size: 2.0vw; line-height: 1; color: var(--cyan);
+  flex-shrink: 0; width: 2.2vw; text-align: center; margin-top: -.05vw;
+}
+.pn.tl { color: var(--teal); }
+.pn.cr { color: var(--red); }
+.pn.pu { color: var(--purple); }
+.pt-t {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--body); color: var(--tx-hi); margin-bottom: .22vw; line-height: 1.3;
+}
+.pt-d { font-size: var(--sm); color: var(--tx-mid); line-height: 1.62; }
+
+/* ════════════════
+   SESSION ROWS
+════════════════ */
+.ss-grid { display: flex; flex-direction: column; gap: .5vw; }
+.ss {
+  display: grid; grid-template-columns: 7.5vw 1fr;
+  border: 1px solid var(--bd);
+  border-radius: var(--r);
+  background: var(--bg-card);
+  overflow: hidden; transition: border .2s;
+}
+.ss:hover { border-color: var(--bd-hi); }
+.ss.cog   { border-left: 3px solid var(--cyan); }
+.ss.tool  { border-left: 3px solid var(--gold); }
+.ss.land  { border-left: 3px solid var(--red); }
+.ss.warm  { border-left: 3px solid var(--teal); }
+.ss.new   { border-left: 3px solid var(--orange); }
+.ss.coach { border-left: 3px solid var(--green); }
+.ss.tel   { border-left: 3px solid var(--teal); }
+.ss-time {
+  padding: .55vw .45vw;
+  background: rgba(255,255,255,.025);
+  border-right: 1px solid var(--bd);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--f-mono); font-size: .65vw; letter-spacing: .05em;
+  color: var(--tx-lo); line-height: 1.5; text-align: center;
+}
+.ss-body { padding: .6vw .9vw; }
+.ss-tags { display: flex; gap: .35vw; flex-wrap: wrap; margin-bottom: .25vw; }
+.tag {
+  padding: .12vw .45vw; border-radius: 2px;
+  font-family: var(--f-mono); font-size: .57vw; letter-spacing: .1em; text-transform: uppercase;
+}
+.tag.sc { background: var(--gold-bg); color: var(--gold);   border: 1px solid var(--gold-bd); }
+.tag.cg { background: var(--cyan-bg); color: var(--cyan);   border: 1px solid var(--cyan-bd); }
+.tag.tl { background: var(--gold-bg); color: var(--gold);   border: 1px solid var(--gold-bd); }
+.tag.ld { background: var(--red-bg);  color: var(--red);    border: 1px solid var(--red-bd); }
+.tag.wm { background: var(--tel-bg);  color: var(--teal);   border: 1px solid var(--tel-bd); }
+.ss-t {
+  font-family: var(--f-zh); font-weight: 700;
+  font-size: var(--sm); color: var(--tx-hi); margin-bottom: .18vw; line-height: 1.3;
+}
+.ss-d { font-size: .7vw; color: var(--tx-mid); line-height: 1.52; }
+
+/* ════════════════
+   DAY HEADER
+════════════════ */
+.dhdr {
+  display: flex; align-items: center; gap: .9vw;
+  margin-bottom: .7vw; padding-bottom: .7vw;
+  border-bottom: 1px solid var(--bd);
+}
+.d-big {
+  font-family: var(--f-en); font-weight: 700;
+  font-size: 3.8vw; color: var(--cyan); line-height: 1;
+}
+.d-tag {
+  font-family: var(--f-mono); font-size: var(--xs);
+  letter-spacing: .28em; color: var(--tx-lo); text-transform: uppercase; margin-bottom: .2vw;
+}
+.d-zh  { font-family: var(--f-zh); font-weight: 700; font-size: var(--md); color: var(--tx-hi); }
+.d-pill {
+  margin-left: auto;
+  font-family: var(--f-mono); font-size: var(--xs);
+  color: var(--tx-lo); letter-spacing: .14em;
+}
+.d-claim {
+  font-family: var(--f-en); font-style: italic; font-size: var(--sm);
+  color: var(--tx-mid); line-height: 1.6;
+  border-left: 2px solid var(--cyan); padding-left: .8vw; margin-bottom: .8vw;
+  opacity: .8;
+}
+
+/* ════════════════
+   HIGHLIGHT BOX
+════════════════ */
+.hbox {
+  padding: 1.2vw 1.5vw;
+  border: 1px solid var(--cyan-bd);
+  border-radius: var(--r);
+  background: var(--cyan-bg);
+}
+.hbox p {
+  font-family: var(--f-zh); font-size: var(--en);
+  color: var(--tx-hi); line-height: 1.75;
+}
+.hbox p em { color: var(--cyan); font-style: normal; font-weight: 700; }
+
+/* ════════════════
+   JOURNEY
+════════════════ */
+.jflow { display: grid; grid-template-columns: 1fr 2.8vw 1fr 2.8vw 1fr; align-items: center; }
+.jbox  {
+  padding: 1.3vw 1.1vw;
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg-card);
+  transition: all .25s;
+}
+.jbox:hover { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+.jb-tier {
+  font-family: var(--f-mono); font-size: var(--xs);
+  letter-spacing: .35em; color: var(--cyan); text-transform: uppercase; margin-bottom: .55vw;
+}
+.jb-name { font-family: var(--f-zh); font-weight: 700; font-size: var(--body); color: var(--tx-hi); margin-bottom: .35vw; }
+.jb-meta { font-family: var(--f-mono); font-size: var(--xs); color: var(--tx-lo); margin-bottom: .7vw; }
+.jb-out  { font-size: var(--sm); color: var(--tx-mid); line-height: 1.62; }
+.jb-out strong { color: var(--cyan); }
+.jarr { display: flex; flex-direction: column; align-items: center; gap: .35vw; }
+.ja-i { font-size: 1.4vw; color: var(--tx-lo); }
+.ja-l { font-family: var(--f-mono); font-size: .58vw; color: var(--tx-lo); letter-spacing: .12em; text-align: center; line-height: 1.4; }
+
+/* ════════════════
+   ADV MODULES
+════════════════ */
+.adv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65vw; }
+.amod {
+  padding: .85vw 1vw;
+  border: 1px solid var(--pur-bd); border-left: 2px solid var(--purple);
+  border-radius: var(--r); background: var(--pur-bg); transition: all .25s;
+}
+.amod:hover { background: rgba(167,139,250,.14); }
+.am-c {
+  font-family: var(--f-mono); font-size: .62vw; letter-spacing: .2em; color: var(--purple);
+  background: rgba(167,139,250,.15); padding: .12vw .45vw; border-radius: 2px;
+  display: inline-block; margin-bottom: .4vw;
+}
+.am-t { font-family: var(--f-zh); font-weight: 700; font-size: var(--sm); color: var(--tx-hi); margin-bottom: .2vw; line-height: 1.3; }
+.am-d { font-size: .68vw; color: var(--tx-mid); line-height: 1.5; }
+
+/* ════════════════
+   CRAFT
+════════════════ */
+.craft-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75vw; margin-bottom: 1.2vw; }
+.cc {
+  padding: 1.2vw .75vw;
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg-card); text-align: center;
+  transition: all .25s;
+}
+.cc:hover { border-color: var(--cyan-bd); background: var(--cyan-bg); }
+.cc-L {
+  font-family: var(--f-en); font-weight: 700;
+  font-size: 3.0vw; color: var(--cyan); line-height: 1; margin-bottom: .35vw;
+}
+.cc-w { font-family: var(--f-en); font-weight: 600; font-size: var(--sm); color: var(--tx-hi); margin-bottom: .25vw; }
+.cc-d { font-size: .68vw; color: var(--tx-mid); line-height: 1.52; }
+
+/* ════════════════
+   FRAMEWORK GRID
+════════════════ */
+.fw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85vw; }
+.fw-cell {
+  padding: 1vw 1.2vw;
+  border: 1px solid var(--cyan-bd); border-radius: var(--r);
+  background: var(--cyan-bg);
+}
+.fw-lb {
+  font-family: var(--f-mono); font-size: .65vw; letter-spacing: .22em;
+  color: var(--cyan); text-transform: uppercase; margin-bottom: .55vw;
+}
+.fw-ct { font-size: var(--sm); color: var(--tx-mid); line-height: 1.68; }
+.fw-ct span {
+  display: inline-block; padding: .05vw .38vw; margin: .1vw .04vw;
+  background: rgba(56,189,248,.18); color: var(--cyan);
+  font-family: var(--f-mono); font-size: .6vw; border-radius: 2px;
+}
+
+/* ════════════════
+   CONTACT
+════════════════ */
+.ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1vw; }
+.ct-box {
+  padding: 1.5vw 1.8vw;
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg-card);
+}
+.ct-lb  { font-family: var(--f-mono); font-size: var(--xs); letter-spacing: .4em; text-transform: uppercase; color: var(--cyan); margin-bottom: .8vw; }
+.ct-nm  { font-family: var(--f-zh); font-weight: 700; font-size: var(--md); color: var(--tx-hi); margin-bottom: .25vw; }
+.ct-en  { font-family: var(--f-en); font-size: var(--sm); color: var(--tx-mid); margin-bottom: 1.1vw; }
+.ct-its { display: flex; flex-direction: column; gap: .55vw; }
+.ct-it  { display: flex; align-items: center; gap: .65vw; font-size: var(--body); color: var(--tx-mid); }
+.ct-ico { color: var(--cyan); width: 1.1vw; text-align: center; font-family: var(--f-mono); font-size: var(--sm); }
+.cl-its { display: flex; flex-direction: column; gap: .8vw; margin-top: .7vw; }
+.cl-it  { display: flex; align-items: flex-start; gap: .7vw; }
+.cl-dot { width: .4vw; height: .4vw; border-radius: 50%; background: var(--cyan); flex-shrink: 0; margin-top: .55vw; opacity: .65; }
+.cl-txt { font-size: var(--body); color: var(--tx-mid); line-height: 1.62; }
+
+/* ════════════════
+   MISC BOXES
+════════════════ */
+.ibox {
+  padding: 1.3vw 1.5vw;
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg-card);
+}
+.dnote {
+  padding: .9vw 1.4vw;
+  border: 1px solid var(--bd); border-radius: var(--r);
+  background: var(--bg-card);
+  display: flex; gap: 2vw; align-items: center;
+}
+
+/* ════════════════
+   NAV — 畫面外
+════════════════ */
+#pb { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: rgba(56,189,248,.12); z-index: 999; }
+#pf { height: 100%; background: var(--cyan); transition: width .38s ease; }
+
+.arr {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  width: 3.8vw; height: 3.8vw; min-width: 36px; min-height: 36px;
+  background: rgba(13,17,23,.85);
+  border: 1px solid var(--bd); border-radius: var(--r);
+  color: var(--tx-mid); font-size: 1.4vw; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; z-index: 999; backdrop-filter: blur(8px);
+}
+.arr:hover { background: var(--cyan-bg); border-color: var(--cyan-bd); color: var(--cyan); }
+.arr:disabled { opacity: .15; cursor: default; }
+#ap { left: .5vw; } #an { right: .5vw; }
+
+#ns {
+  position: fixed; bottom: .9vw; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .75vw;
+  background: rgba(13,17,23,.88); border: 1px solid var(--bd); border-radius: 20px;
+  padding: .45vw 1vw; backdrop-filter: blur(10px); z-index: 999;
+}
+.nd {
+  width: .55vw; height: .55vw; min-width: 5px; min-height: 5px;
+  border-radius: 50%; background: var(--tx-lo); border: none; cursor: pointer; transition: all .2s;
+}
+.nd.on { background: var(--cyan); transform: scale(1.4); }
+#nc { font-family: var(--f-mono); font-size: var(--xs); letter-spacing: .25em; color: var(--tx-lo); white-space: nowrap; }
+#kh { position: fixed; bottom: .9vw; right: 1.2vw; font-family: var(--f-mono); font-size: .58vw; letter-spacing: .18em; color: var(--tx-lo); opacity: .4; text-transform: uppercase; z-index: 999; }
+</style>
+</head>
+<body>
+
+<div id="pb"><div id="pf"></div></div>
+<button class="arr" id="ap" onclick="nav(-1)">&#8592;</button>
+<button class="arr" id="an" onclick="nav(1)">&#8594;</button>
+<div id="ns"><div id="dots"></div><span id="nc">1 / 16</span></div>
+<div id="kh">← → KEY · ESC HOME</div>
+
+<div id="stage"><div id="deck">
+
+<!-- ══ 01 封面 ══ -->
+<div class="slide bg-cyan active" data-i="0">
+  <div class="pg">01 / 16</div>
+  <div class="grow" style="max-width:62vw">
+    <div class="eye" style="margin-bottom:2.2vw">榕耀管理顧問 · HR × AI 領導力課程</div>
+    <div class="t-xl">HR 主管的<br><span class="red-t">AI 轉型領導力</span></div>
+    <div class="t-en" style="margin-bottom:1.8vw">HR × AI Leadership Program</div>
+    <div class="div"><div class="div-d"></div><div class="div-l"></div></div>
+    <div class="t-sub">專為 HR 主管與 People Leader 設計的 AI 轉型課程體系<br>協助 HR 領導者成為企業 AI 轉型的<strong style="color:var(--cyan)">推動核心</strong>，而非被動接受轉型的對象</div>
+  </div>
+  <div class="stat-bar" style="margin-top:auto">
+    <div class="si"><div class="si-n">14</div><div class="si-l">基礎課程時數</div></div>
+    <div class="si"><div class="si-n">12</div><div class="si-l">教學 Session</div></div>
+    <div class="si"><div class="si-n">7</div><div class="si-l">進階模組</div></div>
+    <div class="si"><div class="si-n">3</div><div class="si-l">學習層次</div></div>
+  </div>
+</div>
+
+<!-- ══ 02 課程理念 ══ -->
+<div class="slide" data-i="1">
+  <div class="pg">02 / 16</div>
+  <div class="eye">Course Vision</div>
+  <div class="t-lg">課程設計理念</div>
+  <div class="hbox" style="margin-bottom:1.8vw">
+    <p>AI 正在重新定義 HR 的每一個職能。<br>HR 主管不應是 AI 轉型的「被改造者」，而應是組織 AI 轉型的<em>首席推動者</em>。</p>
+  </div>
+  <div class="pil-grid">
+    <div class="pil"><div class="p-n">01</div><div class="p-z">趨勢認知</div><div class="p-e">AI Landscape</div><div class="p-d">掌握 AI 技術趨勢，確立 HR 在轉型浪潮中的戰略定位</div></div>
+    <div class="pil"><div class="p-n">02</div><div class="p-z">工具實操</div><div class="p-e">Tool Mastery</div><div class="p-d">從招募到知識庫，掌握 HR 五大場景的 AI 工具操作</div></div>
+    <div class="pil"><div class="p-n">03</div><div class="p-z">組織落地</div><div class="p-e">Org Integration</div><div class="p-d">從個人工具擴展至流程再設計，帶動整個組織轉型</div></div>
+    <div class="pil"><div class="p-n">04</div><div class="p-z">治理框架</div><div class="p-e">AI Governance</div><div class="p-d">建立合規意識與 AI 使用規範，確保轉型安全可持續</div></div>
+  </div>
+</div>
+
+<!-- ══ 03 教學方法 A ══ -->
+<div class="slide bg-teal" data-i="2">
+  <div class="pg">03 / 16</div>
+  <div class="eye teal">Teaching Methodology  1 / 2</div>
+  <div class="t-lg">六項教學設計原則</div>
+  <div class="t-en">How We Teach</div>
+  <div class="pts">
+    <div class="pt tl"><div class="pn tl">01</div><div><div class="pt-t">課前能力診斷工具組</div><div class="pt-d">個人六維度 AI 能力雷達圖 ＋ 部門能力斷層自評，讓講師在開場即回應學員實際需求</div></div></div>
+    <div class="pt tl"><div class="pn tl">02</div><div><div class="pt-t">選用育留雙軸定位設計</div><div class="pt-d">每個 Session 同時對應 HR 場景軸（選用育留）× AI 轉型 Phase 軸（認知／工具／落地）</div></div></div>
+    <div class="pt tl"><div class="pn tl">03</div><div><div class="pt-t">Day 1 奠基、Day 2 深化的遞進結構</div><div class="pt-d">從個人能力建立到組織轉型推動的完整學習弧線，兩天不重複、層層遞進</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 04 教學方法 B ══ -->
+<div class="slide bg-teal" data-i="3">
+  <div class="pg">04 / 16</div>
+  <div class="eye teal">Teaching Methodology  2 / 2</div>
+  <div class="t-lg">六項教學設計原則（續）</div>
+  <div class="t-en">How We Teach</div>
+  <div class="pts">
+    <div class="pt tl"><div class="pn tl">04</div><div><div class="pt-t">HR 真實場景即時演練</div><div class="pt-d">學員直接用自己的工作素材操作，課程結束時已產出數份可立即帶回應用的成果</div></div></div>
+    <div class="pt tl"><div class="pn tl">05</div><div><div class="pt-t">AI 治理與合規貫穿全程</div><div class="pt-d">治理不是單一章節，從工具操作到共創 Charter，每個環節都整合合規意識</div></div></div>
+    <div class="pt tl"><div class="pn tl">06</div><div><div class="pt-t">30 天行動計畫 ＋ 90 天陪跑支援</div><div class="pt-d">課後配對學習夥伴，雙週 Office Hour ＋ 月度共學社群，確保轉化為組織實際改變</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 05 雙軸框架 ══ -->
+<div class="slide bg-cyan" data-i="4">
+  <div class="pg">05 / 16</div>
+  <div class="eye">Dual-Axis Framework</div>
+  <div class="t-lg">選用育留 × AI 三階段框架</div>
+  <div class="t-sub" style="margin-bottom:1.4vw">每個教學 Session 同時對應兩個維度，學員隨時知道自己學了什麼、還差什麼</div>
+  <div class="fw-grid" style="flex:1">
+    <div class="fw-cell"><div class="fw-lb">Phase I · 認知建立</div><div class="fw-ct"><span>M1 為什麼變</span><span>AI 趨勢</span><span>M2 觀念重塑</span><span>治理概論</span><br><br>理解 HR 轉型必要性、AI 現況與合規基礎，破除認知誤區</div></div>
+    <div class="fw-cell"><div class="fw-lb">Phase II · 工具實操</div><div class="fw-ct"><span>M3 Prompt</span><span>M4 招募</span><span>M8 溝通製作</span><span>M5 知識庫</span><span>M6 薪酬分析</span><span>M7 人才盤點</span><br><br>六大 HR 場景 AI 工具全面實作</div></div>
+    <div class="fw-cell"><div class="fw-lb">Phase III · 組織落地</div><div class="fw-ct"><span>M9 變革管理</span><span>M10+11 共創行動</span><br><br>帶動組織轉型、制定 30 天行動計畫、共創 AI 治理 Charter</div></div>
+    <div class="fw-cell"><div class="fw-lb">選用育留 場景對應</div><div class="fw-ct"><span style="background:rgba(56,189,248,.25);color:var(--cyan)">選</span> M4 招募面試自動化<br><span style="background:rgba(56,189,248,.25);color:var(--cyan)">用</span> M3 M4 Prompt 實操<br><span style="background:rgba(56,189,248,.25);color:var(--cyan)">育</span> M5 RAG 知識庫建立<br><span style="background:rgba(56,189,248,.25);color:var(--cyan)">留</span> M6 M7 M8 M9 留才場景</div></div>
+  </div>
+</div>
+
+<!-- ══ 06 Day 1 ══ -->
+<div class="slide" data-i="5">
+  <div class="pg">06 / 16</div>
+  <div class="eye">Day 1 · Foundation</div>
+  <div class="dhdr">
+    <div class="d-big">I</div>
+    <div><div class="d-tag">Day 1</div><div class="d-zh">看清 AI，學會用 AI</div></div>
+    <div class="d-pill">6 Session · 390 min</div>
+  </div>
+  <div class="d-claim">從「AI 焦慮的旁觀者」到「能用工具、懂規則、會表達」的 HR 實踐者</div>
+  <div class="ss-grid">
+    <div class="ss cog"><div class="ss-time">09:00–10:00<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag cg">Phase I 認知</span></div><div class="ss-t">M1 · HR 為什麼非變不可：三個現實與轉型藍圖</div><div class="ss-d">三大現實 ＋ Agentic HR 五階段藍圖全景簡介；結合課前自評即時定位學員能力分布</div></div></div>
+    <div class="ss new"><div class="ss-time">10:15–11:15<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag cg">Phase I 認知</span></div><div class="ss-t">AI 趨勢全景 ＋ 治理概論</div><div class="ss-d">WEF 未來就業數字 · Gen AI → Agentic AI 進化軸線；三地合規地圖 · HITL 護欄 · 個資紅線五大類</div></div></div>
+    <div class="ss cog"><div class="ss-time">11:30–12:30<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag cg">Phase I 認知</span></div><div class="ss-t">M2 · AI 是新型勞動力：觀念重塑與三大陷阱</div><div class="ss-d">AI 框架重構；三大陷阱（盲目接受 / 驗證稅 / 文化債務）配 HR 真實案例</div></div></div>
+    <div class="ss tool"><div class="ss-time">13:30–14:30<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag tl">Phase II 工具</span></div><div class="ss-t">M3 · Prompt 五步驟框架：HR 的 AI 溝通語言</div><div class="ss-d">角色 / 情境 / 指令 / 格式 / 評核；演練 ① 會議紀錄整理 ② JD 初稿生成</div></div></div>
+    <div class="ss tool"><div class="ss-time">14:45–16:00<br>75 min</div><div class="ss-body"><div class="ss-tags"><span class="tag sc">選</span><span class="tag sc">用</span><span class="tag tl">Phase II 工具</span></div><div class="ss-t">M4 · 選 ＋ 用：招募與面試流程實作</div><div class="ss-d">AI 輔助 JD 生成 · 履歷篩選（含偏見檢查）· 行為面試題庫 · Offer Letter 初稿</div></div></div>
+    <div class="ss tel"><div class="ss-time">16:00–17:00<br>75 min</div><div class="ss-body"><div class="ss-tags"><span class="tag sc">留</span><span class="tag tl">Phase II 工具</span></div><div class="ss-t">M8 · 員工溝通文案 ＋ HR 製作物</div><div class="ss-d">① 多平台員工溝通文案 ② AI 視覺製作物 ③ 員工活動完整企劃工作流；以成就感收尾 Day 1</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 07 Day 2 ══ -->
+<div class="slide" data-i="6">
+  <div class="pg">07 / 16</div>
+  <div class="eye">Day 2 · Execution</div>
+  <div class="dhdr">
+    <div class="d-big">II</div>
+    <div><div class="d-tag">Day 2</div><div class="d-zh">深度操作，落地啟動</div></div>
+    <div class="d-pill">6 Session · 390 min</div>
+  </div>
+  <div class="d-claim">從「能用工具」到「帶著組織一起動」——育才、留才深度實戰 ＋ 共創行動計畫</div>
+  <div class="ss-grid">
+    <div class="ss warm"><div class="ss-time">09:00–09:45<br>45 min</div><div class="ss-body"><div class="ss-tags"><span class="tag wm">開場暖機</span></div><div class="ss-t">AI 時代的學習方法：Day 2 思維切換</div><div class="ss-d">短影片觀賞 → 小組反思討論 → AI 時代四種學習姿態定位</div></div></div>
+    <div class="ss tool"><div class="ss-time">10:00–11:15<br>75 min</div><div class="ss-body"><div class="ss-tags"><span class="tag sc">育</span><span class="tag tl">Phase II 工具</span></div><div class="ss-t">M5 · 育：知識庫 RAG 應用</div><div class="ss-d">NotebookLM / Claude Projects / Gemini Gems 工具比較；30 頁員工手冊 → 新人自助問答；學員用自備文件實作</div></div></div>
+    <div class="ss tool"><div class="ss-time">11:30–12:45<br>75 min</div><div class="ss-body"><div class="ss-tags"><span class="tag sc">留</span><span class="tag tl">Phase II 工具</span></div><div class="ss-t">M6 · 留一：薪酬內外部落點分析</div><div class="ss-d">內部公平性（P25/P50/P75）＋ 外部市場對標；產出：一頁紙薪酬落點分析</div></div></div>
+    <div class="ss land"><div class="ss-time">13:45–15:00<br>75 min</div><div class="ss-body"><div class="ss-tags"><span class="tag sc">留</span><span class="tag ld">Phase III 落地</span></div><div class="ss-t">M7 · 留二：AI × 人才九宮格 2.0</div><div class="ss-d">縱軸升級為「AI 適應力 ＋ 學習敏捷度」；CEO 版 ＋ 主管版雙版展開；HITL 三方覆核機制</div></div></div>
+    <div class="ss land"><div class="ss-time">15:15–16:15<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag ld">Phase III 落地</span></div><div class="ss-t">M9 · 變革管理：帶著組織一起動</div><div class="ss-d">分層培訓設計 · 文化阻力轉化四步驟 · 向 CEO / CIO / CFO 溝通 AI 投資主張</div></div></div>
+    <div class="ss coach"><div class="ss-time">16:15–17:15<br>60 min</div><div class="ss-body"><div class="ss-tags"><span class="tag ld">Phase III 落地</span></div><div class="ss-t">M10+M11 · 共創工作坊 ＋ 啟動儀式</div><div class="ss-d">三年策略一頁紙 · 30 天行動計畫精煉 · 跨組交叉回饋；30 天承諾卡簽署</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 08 學員產出 ══ -->
+<div class="slide bg-gold" data-i="7">
+  <div class="pg">08 / 16</div>
+  <div class="eye gold">Tangible Outcomes</div>
+  <div class="t-lg">學員離開教室時帶走什麼</div>
+  <div class="t-en">What Every Participant Takes Home</div>
+  <div class="pts">
+    <div class="pt cy"><div class="pn">1</div><div><div class="pt-t">五份 HR AI 工作成果（即可應用）</div><div class="pt-d">JD 初稿、Offer Letter、薪酬落點分析、員工溝通文案與視覺製作物、新人知識庫 RAG——課程中直接產出，下週一即可使用</div></div></div>
+    <div class="pt cy"><div class="pn">2</div><div><div class="pt-t">人才九宮格 2.0 盤點報告（CEO 版 ＋ 主管版）</div><div class="pt-d">升級版人才評估工具，整合 AI 適應力維度，可直接提交董事會或高管決策使用</div></div></div>
+    <div class="pt cy"><div class="pn">3</div><div><div class="pt-t">30 天 AI 落地行動計畫</div><div class="pt-d">共創工作坊產出，含三維度 KPI（業務影響 / AI 採用 / 治理合規）、負責人與里程碑</div></div></div>
+    <div class="pt cy"><div class="pn">4</div><div><div class="pt-t">企業 AI 治理 Charter v0.1</div><div class="pt-d">涵蓋個資保護規範、HITL 機制設計、AI 使用政策框架，可作為組織正式 AI 治理文件基礎</div></div></div>
+    <div class="pt cy"><div class="pn">5</div><div><div class="pt-t">個人 AI 能力雷達圖（課前 ＋ 課後對照）</div><div class="pt-d">六維度能力基線與成長記錄，可於 90 天後重測，作為長期 AI 能力追蹤工具</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 09 進階班 A ══ -->
+<div class="slide bg-purple" data-i="8">
+  <div class="pg">09 / 16</div>
+  <div class="eye purple">Advanced Program  1 / 2</div>
+  <div class="t-lg">進階班：Agentic HR 架構實作</div>
+  <div class="t-en">From Personal Tools to Organizational Architecture</div>
+  <div class="hbox" style="border-color:var(--pur-bd);background:var(--pur-bg);margin-bottom:1.4vw">
+    <p style="color:var(--tx-hi)">從「<em style="color:var(--purple)">會用 AI 工具</em>」升級為「能設計給整個組織使用的 AI 架構」<br>適合完成兩天課的 HR 主管 / CHRO · 1 Full Day · 7 hr</p>
+  </div>
+  <div class="adv-grid">
+    <div class="amod"><div class="am-c">A1</div><div class="am-t">落地成果分享 ＋ 進階班定位</div><div class="am-d">學員 30 天成果輪報，從真實卡關點出發；從會用到設計的目標定位</div></div>
+    <div class="amod"><div class="am-c">A2</div><div class="am-t">Agentic HR 五階段藍圖深入</div><div class="am-d">每階段成功指標、典型失敗模式與 Go/No-go 決策閘門</div></div>
+    <div class="amod"><div class="am-c">A3</div><div class="am-t">多代理招募架構設計</div><div class="am-d">招募代理 ＋ 合規代理 ＋ IT 佈署代理的協作系統設計</div></div>
+    <div class="amod"><div class="am-c">A4</div><div class="am-t">End-to-End 招募自動化實作</div><div class="am-d">JD 發佈 → Offer 寄送完整自動化；Zapier / n8n 整合實作</div></div>
+  </div>
+</div>
+
+<!-- ══ 10 進階班 B ══ -->
+<div class="slide bg-purple" data-i="9">
+  <div class="pg">10 / 16</div>
+  <div class="eye purple">Advanced Program  2 / 2</div>
+  <div class="t-lg">進階班：後半段模組</div>
+  <div class="t-en">Advanced Modules A5 – A7</div>
+  <div class="adv-grid" style="margin-bottom:1.4vw">
+    <div class="amod"><div class="am-c">A5</div><div class="am-t">預測性人才分析</div><div class="am-d">離職風險預警模型 ＋ 接班人預警機制；數位雙生入門概念</div></div>
+    <div class="amod"><div class="am-c">A6</div><div class="am-t">AI Advisory 實戰</div><div class="am-d">對 CEO 講業務 · 對 CIO 講治理 · 對 CFO 講 ROI；現場三方角色演練</div></div>
+    <div class="amod" style="grid-column:1/-1"><div class="am-c">A7</div><div class="am-t">組織 AI 治理 Charter v2.0 ＋ 結業</div><div class="am-d">將兩天課的 Charter v0.1 升級為 v2.0：加入多代理治理、預測模型倫理——每位學員產出可提交董事會的完整草案</div></div>
+  </div>
+  <div class="pts" style="gap:.65vw">
+    <div class="pt pu"><div><div class="pt-t" style="color:var(--purple)">核心產出</div><div class="pt-d">◇ 多代理 HR 流程設計圖 &nbsp;◇ 可提交董事會的 Charter v2.0 &nbsp;◇ 組織 AI 架構藍圖初版</div></div></div>
+    <div class="pt pu"><div><div class="pt-t" style="color:var(--purple)">報名資格</div><div class="pt-d">完成兩天初到中階課程即可報名。學員定位：已有 HR AI 工具操作基礎，準備為部門或全公司設計 AI 架構的 HR 主管 / CHRO</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 11 學習旅程 ══ -->
+<div class="slide" data-i="10">
+  <div class="pg">11 / 16</div>
+  <div class="eye">Complete Learning Journey</div>
+  <div class="t-lg">從自評工具組到 Charter v2.0</div>
+  <div class="t-sub" style="margin-bottom:1.8vw">三個學習層次，每層都有明確產出</div>
+  <div class="jflow">
+    <div class="jbox"><div class="jb-tier">第一層</div><div class="jb-name">課前自評工具組</div><div class="jb-meta">線上自評 · 約 1 小時</div><div class="jb-out">個人六維度 AI 能力雷達圖<br>＋ 部門能力斷層分析<br><br><strong>產出：個人學習地圖</strong><br>可永久保存並定期重測</div></div>
+    <div class="jarr"><div class="ja-i">→</div><div class="ja-l">課前<br>7 天</div></div>
+    <div class="jbox"><div class="jb-tier">第二層</div><div class="jb-name">兩天初到中階課</div><div class="jb-meta">14 hr · 選用育留 × AI 三階段</div><div class="jb-out">完成五大 HR 場景 AI 工具實作<br>從零到能用，隔日即可交付<br><br><strong>產出：</strong>五份工作成果<br>＋ 30 天行動計畫<br>＋ Charter v0.1</div></div>
+    <div class="jarr"><div class="ja-i">→</div><div class="ja-l">90 天<br>陪跑後</div></div>
+    <div class="jbox"><div class="jb-tier">第三層</div><div class="jb-name">進階班一日課</div><div class="jb-meta">7 hr · Agentic HR 架構實作</div><div class="jb-out">從會用到能設計<br>為整個組織建立 AI 架構<br><br><strong>產出：</strong>多代理流程設計<br>＋ Charter v2.0<br>＋ 組織架構藍圖</div></div>
+  </div>
+  <div class="dnote" style="margin-top:1.4vw">
+    <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.35em;color:var(--cyan);text-transform:uppercase;white-space:nowrap">課後支援</div>
+    <div style="font-size:var(--sm);color:var(--tx-mid);line-height:1.62">90 天陪跑機制：雙週 Office Hour ＋ 月度共學社群 ＋ 季度治理復盤</div>
+  </div>
+</div>
+
+<!-- ══ 12 CRAFT ══ -->
+<div class="slide" data-i="11">
+  <div class="pg">12 / 16</div>
+  <div class="eye">Core Teaching Tool</div>
+  <div class="t-lg">CRAFT 提示工程框架</div>
+  <div class="t-sub" style="margin-bottom:1.6vw">兩天課所有工具實作的共同語言</div>
+  <div class="craft-grid">
+    <div class="cc"><div class="cc-L">C</div><div class="cc-w">Context</div><div class="cc-d">情境脈絡<br>告訴 AI 背景是什麼</div></div>
+    <div class="cc"><div class="cc-L">R</div><div class="cc-w">Role</div><div class="cc-d">角色設定<br>讓 AI 扮演特定專家</div></div>
+    <div class="cc"><div class="cc-L">A</div><div class="cc-w">Action</div><div class="cc-d">指令動作<br>精確說明要做什麼</div></div>
+    <div class="cc"><div class="cc-L">F</div><div class="cc-w">Format</div><div class="cc-d">輸出格式<br>指定結果呈現形式</div></div>
+    <div class="cc"><div class="cc-L">T</div><div class="cc-w">Tone</div><div class="cc-d">語氣語調<br>設定輸出風格與對象</div></div>
+  </div>
+  <div class="pts" style="gap:.75vw">
+    <div class="pt cy"><div class="pn" style="font-size:1vw;font-family:var(--f-zh);font-style:normal">Day 1</div><div><div class="pt-t">M3 現場演練兩個 HR 場景</div><div class="pt-d">① 會議紀錄整理（即學即用） ② JD 初稿生成（銜接 M4）——每個 Prompt 學員當場執行，講師即時點評</div></div></div>
+    <div class="pt cy"><div class="pn" style="font-size:1vw;font-family:var(--f-zh);font-style:normal">整合</div><div><div class="pt-t">CRAFT 貫穿兩天所有工具模組</div><div class="pt-d">M4 招募、M5 RAG、M6 薪酬分析、M7 人才九宮格——形成可複用的工作語言，而非一次性技巧</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 13 三個設計決策 ══ -->
+<div class="slide bg-red" data-i="12">
+  <div class="pg">13 / 16</div>
+  <div class="eye red">Curriculum Design Logic</div>
+  <div class="t-lg">三個關鍵設計決策</div>
+  <div class="t-en">Why We Designed It This Way</div>
+  <div class="pts">
+    <div class="pt cr"><div class="pn cr">①</div><div><div class="pt-t">治理在 Day 1 最前面，不是 Day 2 最後面</div><div class="pt-d">合規地圖、個資紅線、HITL 護欄放在 Day 1 第二個 Session——讓學員在接觸任何工具前，先建立「趨勢眼界 ＋ 合規直覺」的雙重地基</div></div></div>
+    <div class="pt cr"><div class="pn cr">②</div><div><div class="pt-t">RAG 知識庫刻意放在 Day 2，不在 Day 1</div><div class="pt-d">RAG 需要學員先完整消化 M3 的 Prompt 框架，才能真正理解 System Prompt 設計邏輯。Day 2 安排讓學習效果最大化</div></div></div>
+    <div class="pt cr"><div class="pn cr">③</div><div><div class="pt-t">M9 結尾 5 分鐘填草稿，讓共創不從零開始</div><div class="pt-d">進入 M10 共創時學員已有半成品，討論品質提升，產出的行動計畫更具體可執行</div></div></div>
+  </div>
+</div>
+
+<!-- ══ 14 課前工具組 ══ -->
+<div class="slide bg-teal" data-i="13">
+  <div class="pg">14 / 16</div>
+  <div class="eye teal">Pre-Course Toolkit</div>
+  <div class="t-lg">課前 AI 成熟度自診工具組</div>
+  <div class="t-en">Individual Radar + Team Gap Assessment</div>
+  <div class="cols2" style="flex:1;gap:2.2vw">
+    <div class="pts">
+      <div class="pt tl"><div class="pn tl" style="font-size:1vw;font-family:var(--f-zh)">個人版</div><div><div class="pt-t">六維度 AI 能力雷達圖</div><div class="pt-d">Prompt 工程 · 工具選擇 · 場景設計 · 合規敏感度 · 變革推動 · 治理框架認知</div></div></div>
+      <div class="pt tl"><div class="pn tl" style="font-size:1vw;font-family:var(--f-zh)">部門版</div><div><div class="pt-t">能力斷層快速自評表</div><div class="pt-d">識別部門 AI 導入的優先補強領域，讓企業在培訓前掌握組織 AI 能力現況</div></div></div>
+      <div class="pt tl"><div class="pn tl" style="font-size:1vw;font-family:var(--f-zh)">整合</div><div><div class="pt-t">課程整合方式</div><div class="pt-d">課前 7 天寄出 → 課前 3 天完成 → 課前 1 天講師看儀表板 → Day 1 開場即時回應學員弱項</div></div></div>
+    </div>
+    <div class="rows" style="justify-content:center">
+      <div class="ibox" style="border-color:var(--tel-bd);background:var(--tel-bg)">
+        <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.35em;color:var(--teal);text-transform:uppercase;margin-bottom:.7vw">設計理念</div>
+        <div style="font-family:var(--f-zh);font-size:var(--en);color:var(--tx-hi);line-height:1.8">提供學員一份可<strong style="color:var(--teal)">終身使用</strong>的個人 AI 能力地圖，而非僅作為課前暖身。</div>
+      </div>
+      <div class="ibox" style="border-color:var(--tel-bd);background:var(--bg-card)">
+        <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.3em;color:var(--teal);text-transform:uppercase;margin-bottom:.55vw">企業價值</div>
+        <div style="font-size:var(--body);color:var(--tx-mid);line-height:1.75">◇ 培訓前掌握組織 AI 能力基線<br>◇ 培訓後量化成效、可對高管報告<br>◇ 持續追蹤 AI 能力成長軌跡</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 15 講師 ══ -->
+<div class="slide bg-gold" data-i="14">
+  <div class="pg">15 / 16</div>
+  <div class="eye gold">Lead Instructor</div>
+  <div class="t-lg">郭鎮榕 C.J. Kuo</div>
+  <div class="t-en">Founder · Rongrise Management Consulting</div>
+  <div class="cols2" style="flex:1;gap:2.8vw">
+    <div class="rows">
+      <div class="hbox" style="border-color:var(--gold-bd);background:var(--gold-bg)">
+        <p style="color:var(--tx-hi)">擁有「跨國企業人資高階主管」與「頂尖戰略顧問」的雙重背景——不只教 AI 工具，更協助企業主管釐清 <em style="color:var(--gold)">AI 嵌入組織流程</em>的策略路徑。</p>
+      </div>
+      <div class="pts" style="gap:.65vw">
+        <div class="pt"><div><div class="pt-t">三大國際頂尖顧問公司</div><div class="pt-d">Accenture · EY · WTW</div></div></div>
+        <div class="pt"><div><div class="pt-t">16 年跨國企業人資高階主管</div><div class="pt-d">Cigna Life 人資長（CHRO） · Chubb Life 資深副總</div></div></div>
+        <div class="pt"><div><div class="pt-t">台北大學資管所 客座講師</div><div class="pt-d">橋接學術理論與企業實務</div></div></div>
+        <div class="pt"><div><div class="pt-t">指標服務客戶</div><div class="pt-d">台積電 · 仁寶電腦 · 8 座國內外優良職場獎</div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center">
+      <div class="ibox" style="border-color:var(--gold-bd);background:var(--gold-bg);text-align:center;padding:2.2vw;width:100%">
+        <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1.3vw">課程獨特定位</div>
+        <div style="display:flex;gap:.9vw;justify-content:center;margin-bottom:1.3vw">
+          <div style="padding:.9vw 1.1vw;border:1px solid var(--gold-bd);border-radius:var(--r);background:rgba(0,0,0,.25)"><div style="font-family:var(--f-zh);font-weight:700;font-size:var(--sm);color:var(--tx-hi)">戰略思維</div><div style="font-size:.72vw;color:var(--tx-lo);margin-top:.25vw">顧問視角</div></div>
+          <div style="padding:.9vw .5vw;font-size:1.4vw;color:var(--gold);display:flex;align-items:center">×</div>
+          <div style="padding:.9vw 1.1vw;border:1px solid var(--gold-bd);border-radius:var(--r);background:rgba(0,0,0,.25)"><div style="font-family:var(--f-zh);font-weight:700;font-size:var(--sm);color:var(--tx-hi)">工具實操</div><div style="font-size:.72vw;color:var(--tx-lo);margin-top:.25vw">HR 實戰</div></div>
+        </div>
+        <div style="font-family:var(--f-en);font-size:var(--en);color:var(--tx-mid);line-height:1.85">不只教你怎麼操作 AI，<br>更幫你想清楚：AI 該如何嵌入<br>組織流程，創造可持續的競爭優勢。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 16 合作洽詢 ══ -->
+<div class="slide" data-i="15">
+  <div class="pg">16 / 16</div>
+  <div class="eye">Collaboration Inquiry</div>
+  <div class="t-lg">合作洽詢</div>
+  <div class="t-en">Let's Work Together</div>
+  <div class="ct-grid" style="flex:1;align-content:start">
+    <div class="ct-box">
+      <div class="ct-lb">Contact</div>
+      <div class="ct-nm">郭鎮榕</div>
+      <div class="ct-en">C.J. Kuo · Founder &amp; Lead Instructor</div>
+      <div class="ct-its">
+        <div class="ct-it"><div class="ct-ico">@</div><span>c.j.kuo@learn-champ.com</span></div>
+        <div class="ct-it"><div class="ct-ico">◈</div><span>榕耀管理顧問有限公司</span></div>
+        <div class="ct-it"><div class="ct-ico">◎</div><span>台北大學資管所 客座講師</span></div>
+      </div>
+    </div>
+    <div class="ct-box">
+      <div class="ct-lb">合作形式</div>
+      <div class="cl-its">
+        <div class="cl-it"><div class="cl-dot"></div><div class="cl-txt">企業內訓合作：依企業規模與 HR 成熟度客製化課程方案</div></div>
+        <div class="cl-it"><div class="cl-dot"></div><div class="cl-txt">學校課程合作：提供學術機構授課或共同開發（含 EMBA、管理研究所）</div></div>
+        <div class="cl-it"><div class="cl-dot"></div><div class="cl-txt">出版合作：教材內容授權、共同出版與數位課程製作</div></div>
+        <div class="cl-it"><div class="cl-dot"></div><div class="cl-txt">講座邀約：HR 論壇、產業協會、學術研討會演講</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dnote" style="margin-top:1.4vw;justify-content:center">
+    <div style="font-family:var(--f-mono);font-size:var(--xs);color:var(--tx-lo);text-align:center;letter-spacing:.1em">© 榕耀管理顧問有限公司 · HR × AI Leadership Program · 2026</div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+const deck = document.getElementById('deck');
+function resize() {
+  const ww = window.innerWidth, wh = window.innerHeight;
+  let w = ww, h = ww * 9/16;
+  if (h > wh) { h = wh; w = wh * 16/9; }
+  deck.style.width = w + 'px'; deck.style.height = h + 'px';
+}
+resize(); window.addEventListener('resize', resize);
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+let cur = 0, busy = false;
+
+const dotsWrap = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'nd' + (i===0?' on':'');
+  d.onclick = () => goTo(i);
+  dotsWrap.appendChild(d);
+});
+
+function ui() {
+  document.getElementById('nc').textContent = (cur+1) + ' / ' + total;
+  document.getElementById('pf').style.width = ((cur+1)/total*100) + '%';
+  document.getElementById('ap').disabled = cur===0;
+  document.getElementById('an').disabled = cur===total-1;
+  document.querySelectorAll('.nd').forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+
+function goTo(idx) {
+  if (busy||idx===cur||idx<0||idx>=total) return;
+  busy = true;
+  slides[cur].classList.add('out'); slides[cur].classList.remove('active');
+  const next = slides[idx];
+  next.style.transform = 'translateX(2vw)'; next.style.opacity = '0';
+  next.classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{next.style.transform='';next.style.opacity='';}));
+  setTimeout(()=>{slides[cur].classList.remove('out');busy=false;},400);
+  cur=idx; ui();
+}
+function nav(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')nav(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')nav(-1);
+  if(e.key==='Escape')goTo(0);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});
+document.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>50)nav(dx>0?1:-1);});
+ui();
+</script>
+</body>
+</html>
