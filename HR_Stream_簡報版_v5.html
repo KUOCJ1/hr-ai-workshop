@@ -21,16 +21,16 @@
   --f-mono: "JetBrains Mono", monospace;      /* 標籤 / 時間 */
 
   /* ── 尺寸 token ── */
-  --eye:  1.05vw;
+  --eye:  1.1vw;
   --xl:   5.0vw;
   --lg:   3.6vw;
   --md:   2.8vw;
-  --en:   1.85vw;
-  --body: 1.5vw;
-  --sm:   1.25vw;
-  --xs:   1.0vw;
-  --ph:   5vw;
-  --pv:   3.2vw;
+  --en:   1.9vw;
+  --body: 1.55vw;
+  --sm:   1.3vw;
+  --xs:   1.05vw;
+  --ph:   4.2vw;
+  --pv:   2.8vw;
   --gap:  1.1vw;
   --r:    4px;   /* border-radius */
 
@@ -482,21 +482,41 @@ html, body {
 
 /* ════════════════
    DAY SLIDES 局部縮放（06 / 07 頁）
-   用 .day-slide class 覆蓋，只影響這兩頁
+   針對 16:9 投影全螢幕最佳化
+   原則：時間欄窄化 → 釋出內容寬度 → 字放大
 ════════════════ */
-.day-slide { padding: 2.2vw var(--ph) 1.8vw; }
-.day-slide .dhdr { margin-bottom: .5vw; padding-bottom: .5vw; }
-.day-slide .d-big { font-size: 3.4vw; }
-.day-slide .d-zh  { font-size: 2.2vw; }
-.day-slide .d-claim { font-size: 1.05vw; margin-bottom: .55vw; }
-.day-slide .ss-grid { gap: .42vw; }
-.day-slide .ss { grid-template-columns: 7vw 1fr; }
-.day-slide .ss-time { font-size: .68vw; padding: .45vw .4vw; }
-.day-slide .ss-body { padding: .5vw .8vw; }
-.day-slide .ss-tags { margin-bottom: .18vw; }
-.day-slide .tag { font-size: .6vw; padding: .1vw .4vw; }
-.day-slide .ss-t { font-size: 1.08vw; margin-bottom: .15vw; }
-.day-slide .ss-d { font-size: .82vw; line-height: 1.48; }
+.day-slide { padding: 1.8vw 3.6vw 1.4vw; }
+
+/* Header 區：縮小大數字，讓 claim 有空間 */
+.day-slide .dhdr { margin-bottom: .4vw; padding-bottom: .4vw; }
+.day-slide .d-big { font-size: 3.0vw; }
+.day-slide .d-zh  { font-size: 2.0vw; }
+.day-slide .d-pill { font-size: .95vw; }
+.day-slide .d-claim { font-size: 1.1vw; margin-bottom: .5vw; line-height: 1.5; }
+
+/* Session 列表：行距縮緊但字不縮 */
+.day-slide .ss-grid { gap: .38vw; }
+
+/* 時間欄：縮窄，用更小字但清晰 */
+.day-slide .ss { grid-template-columns: 6.2vw 1fr; }
+.day-slide .ss-time {
+  font-size: .72vw;
+  padding: .4vw .35vw;
+  line-height: 1.6;
+}
+
+/* 內容欄：增加水平 padding 可讀性 */
+.day-slide .ss-body { padding: .48vw .9vw; }
+
+/* Tag：小但清楚 */
+.day-slide .ss-tags { margin-bottom: .15vw; gap: .28vw; }
+.day-slide .tag { font-size: .65vw; padding: .12vw .45vw; }
+
+/* 標題：投影主標，給足大小 */
+.day-slide .ss-t { font-size: 1.15vw; margin-bottom: .14vw; line-height: 1.3; }
+
+/* 說明文字：這是關鍵，之前太小 → 放大 */
+.day-slide .ss-d { font-size: .92vw; line-height: 1.52; color: var(--tx-mid); }
 
 /* ════════════════
    NAV — 畫面外
@@ -714,12 +734,15 @@ html, body {
   <div class="jflow">
     <div class="jbox"><div class="jb-tier">第一層</div><div class="jb-name">課前自評工具組</div><div class="jb-meta">線上自評 · 約 1 小時</div><div class="jb-out">個人六維度 AI 能力雷達圖<br>＋ 部門能力斷層分析<br><br><strong>產出：個人學習地圖</strong><br>可永久保存並定期重測</div></div>
     <div class="jarr"><div class="ja-i">→</div><div class="ja-l">課前<br>7 天</div></div>
-    <div class="jbox"><div class="jb-tier">第二層</div><div class="jb-name">兩天初到中階課</div><div class="jb-meta">14 hr · 選用育留 × AI 三階段</div><div class="jb-out">完成五大 HR 場景 AI 工具實作<br>從零到能用，隔日即可交付<br><br><strong>產出：</strong>五份工作成果<br>＋ 30 天行動計畫<br>＋ Charter v0.1</div></div>
+    <div class="jbox"><div class="jb-tier">第二層</div><div class="jb-name">兩天初到中階課</div><div class="jb-meta">14 hr · 選用育留 × AI 三階段</div><div class="jb-out">完成五大 HR 場景 AI 工具實作<br>從零到能用，隔日即可交付<br><br><strong>產出：</strong>1–2 份工作成果<br>＋ 30 天行動計畫<br>＋ Charter v0.1</div></div>
     <div class="jarr"><div class="ja-i">→</div><div class="ja-l">90 天<br>陪跑後</div></div>
     <div class="jbox"><div class="jb-tier">第三層</div><div class="jb-name">進階班一日課</div><div class="jb-meta">7 hr · Agentic HR 架構實作</div><div class="jb-out">從會用到能設計<br>為整個組織建立 AI 架構<br><br><strong>產出：</strong>多代理流程設計<br>＋ Charter v2.0<br>＋ 組織架構藍圖</div></div>
   </div>
-  <div class="dnote" style="margin-top:1.4vw">
-    <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.35em;color:var(--cyan);text-transform:uppercase;white-space:nowrap">課後支援</div>
+  <div class="dnote" style="margin-top:1.4vw;border-color:var(--bd);opacity:.82">
+    <div style="display:flex;flex-direction:column;gap:.25vw;white-space:nowrap">
+      <div style="font-family:var(--f-mono);font-size:var(--xs);letter-spacing:.35em;color:var(--cyan);text-transform:uppercase">課後支援</div>
+      <div style="font-family:var(--f-mono);font-size:.7vw;letter-spacing:.18em;color:var(--tx-lo);text-transform:uppercase;background:rgba(255,255,255,.06);padding:.1vw .4vw;border-radius:2px;display:inline-block">Optional</div>
+    </div>
     <div style="font-size:var(--sm);color:var(--tx-mid);line-height:1.62">90 天陪跑機制：雙週 Office Hour ＋ 月度共學社群 ＋ 季度治理復盤</div>
   </div>
 </div>
@@ -890,14 +913,4 @@ function goTo(idx) {
 }
 function nav(d){goTo(cur+d);}
 document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowDown')nav(1);
-  if(e.key==='ArrowLeft'||e.key==='ArrowUp')nav(-1);
-  if(e.key==='Escape')goTo(0);
-});
-let tx=0;
-document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});
-document.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>50)nav(dx>0?1:-1);});
-ui();
-</script>
-</body>
-</html>
+  if(e.key==='ArrowRight'||e.ke
